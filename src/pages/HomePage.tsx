@@ -16,30 +16,35 @@ import {
   CreditCard,
   Headphones,
   Mail,
-  ChevronRight
+  ChevronRight,
 } from 'lucide-react';
 import { HeroSlider } from '../components/home/HeroSlider';
 import { ProductCard } from '../components/product/ProductCard';
 import { QuickViewModal } from '../components/product/QuickViewModal';
 import { useStoreData } from '../context/StoreDataContext';
+import { INITIAL_BLOG_POSTS } from '../data/mockData';
 import { Product } from '../types';
+import { handleImageError } from '../utils/format';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const HomePage: React.FC = () => {
-  const { products, brands } = useStoreData();
-  const [bestsellerTab, setBestsellerTab] = useState<'All' | 'Skincare' | 'Makeup' | 'Haircare' | 'Fragrance'>('All');
+  useDocumentTitle('CosmeticsOnline.pk — Beauty, Curated For You | Beauty & Skincare in Pakistan');
+
+  const { products, brands, subscribeNewsletter } = useStoreData();
+  const [bestsellerTab, setBestsellerTab] = useState<
+    'All' | 'Skincare' | 'Makeup' | 'Haircare' | 'Fragrance'
+  >('All');
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
+  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'subscribed' | 'exists'>('idle');
 
-  // Filtered bestsellers based on tab
   const filteredBestsellers = products.filter((p) => {
     if (!p.isBestseller) return false;
     if (bestsellerTab === 'All') return true;
     return p.category === bestsellerTab;
   });
 
-  // New arrivals
-  const newArrivals = products.filter((p) => p.isNewArrival || p.discountPercent === undefined).slice(0, 5);
+  const newArrivals = products.filter((p) => p.isNewArrival).slice(0, 5);
 
   const categories = [
     {
@@ -50,7 +55,7 @@ export const HomePage: React.FC = () => {
     {
       title: 'Makeup',
       path: '/collection/makeup',
-      image: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=400&auto=format&fit=crop',
+      image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=400&auto=format&fit=crop',
     },
     {
       title: 'Haircare',
@@ -60,17 +65,17 @@ export const HomePage: React.FC = () => {
     {
       title: 'Fragrance',
       path: '/collection/fragrance',
-      image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=400&auto=format&fit=crop',
+      image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=400&auto=format&fit=crop',
     },
     {
       title: 'K-Beauty',
       path: '/collection/k-beauty',
-      image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=400&auto=format&fit=crop',
+      image: 'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?q=80&w=400&auto=format&fit=crop',
     },
     {
       title: 'Treatments',
-      path: '/collection/skincare?type=serum',
-      image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=400&auto=format&fit=crop',
+      path: '/collection/treatments',
+      image: 'https://images.unsplash.com/photo-1617897903246-719242758050?q=80&w=400&auto=format&fit=crop',
     },
     {
       title: 'Gift Sets',
@@ -92,20 +97,20 @@ export const HomePage: React.FC = () => {
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (newsletterEmail) {
-      setNewsletterSubmitted(true);
-      setNewsletterEmail('');
-    }
+    if (!newsletterEmail.trim()) return;
+    const res = subscribeNewsletter(newsletterEmail);
+    setNewsletterStatus(res.alreadySubscribed ? 'exists' : 'subscribed');
+    setNewsletterEmail('');
   };
 
   return (
-    <div className="w-full bg-[#F9F7F4] space-y-14 sm:space-y-20 pb-16">
+    <div className="w-full bg-[#F9F7F4] space-y-12 sm:space-y-16 lg:space-y-20 pb-14">
       {/* 1. Hero Slider */}
       <HeroSlider />
 
       {/* 2. Shop by Category */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-black tracking-tight">
             Shop by Category
           </h2>
@@ -125,15 +130,13 @@ export const HomePage: React.FC = () => {
               to={cat.path}
               className="group bg-white rounded-2xl p-2.5 sm:p-3 border border-[#E8D6C9] hover:border-[#7A4E5A] hover:shadow-luxury-hover transition-all duration-300 flex flex-col items-center text-center"
             >
-              <div className="w-full aspect-square rounded-xl bg-[#FAF7F5] overflow-hidden mb-2.5 flex items-center justify-center p-2">
+              <div className="w-full aspect-square rounded-xl bg-[#FAF7F5] overflow-hidden mb-2.5">
                 <img
                   src={cat.image}
                   alt={cat.title}
                   loading="lazy"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=400&auto=format&fit=crop';
-                  }}
-                  className="w-full h-full object-cover rounded-lg group-hover:scale-110 transition-transform duration-500"
+                  onError={handleImageError}
+                  className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
                 />
               </div>
               <span className="text-xs font-semibold text-black group-hover:text-[#7A4E5A] transition-colors">
@@ -146,21 +149,22 @@ export const HomePage: React.FC = () => {
 
       {/* 3. Trending Bestsellers */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-black tracking-tight">
               Trending Bestsellers
             </h2>
-            <p className="text-xs text-gray-500 mt-1">Pakistan’s most loved authentic beauty staples</p>
+            <p className="text-xs text-gray-500 mt-1">
+              Most-loved skincare, makeup, haircare & signature scents
+            </p>
           </div>
 
-          {/* Filter Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
             {(['All', 'Skincare', 'Makeup', 'Haircare', 'Fragrance'] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setBestsellerTab(tab)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap flex-shrink-0 ${
                   bestsellerTab === tab
                     ? 'bg-black text-white shadow-sm'
                     : 'bg-white border border-[#E8D6C9] text-gray-700 hover:border-black'
@@ -172,21 +176,26 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Product Cards Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
-          {filteredBestsellers.slice(0, 5).map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onQuickView={(p) => setQuickViewProduct(p)}
-            />
-          ))}
-        </div>
+        {filteredBestsellers.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-[#E8D6C9] p-10 text-center">
+            <p className="text-sm text-gray-600">No bestsellers found in {bestsellerTab} yet.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
+            {filteredBestsellers.slice(0, 5).map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onQuickView={(p) => setQuickViewProduct(p)}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       {/* 4. Discover Top Brands */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-black tracking-tight">
             Discover Top Brands
           </h2>
@@ -199,14 +208,13 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
 
-        {/* Clean Brand Logos Showcase with subtle dividers */}
-        <div className="bg-white rounded-2xl border border-[#E8D6C9] p-4 sm:p-6 shadow-sm">
+        <div className="bg-white rounded-2xl border border-[#E8D6C9] p-4 sm:p-6 shadow-xs">
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 divide-y sm:divide-y-0 sm:divide-x divide-gray-100 items-center">
             {brands.slice(0, 8).map((brand) => (
               <Link
                 key={brand.id}
                 to={`/brand/${brand.slug}`}
-                className="py-4 px-3 flex flex-col items-center justify-center hover:opacity-75 transition-opacity group text-center"
+                className="py-4 px-2 flex flex-col items-center justify-center hover:bg-[#FAF7F5] rounded-xl transition-colors group text-center"
               >
                 <span className="font-serif font-bold text-sm sm:text-base text-black group-hover:text-[#7A4E5A] transition-colors">
                   {brand.name}
@@ -222,51 +230,58 @@ export const HomePage: React.FC = () => {
 
       {/* 5. K-Beauty Promotional Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#F7E1DF] via-[#F4D3D2] to-[#E9C3C2] p-8 sm:p-12 lg:p-16 border border-[#DEC5C2] shadow-luxury">
-          <div className="relative z-10 max-w-xl space-y-4">
-            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-[#7A4E5A]">
-              <span>THE K-BEAUTY EDIT</span>
-              <span className="w-8 h-[1px] bg-[#7A4E5A] opacity-40"></span>
+        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#F7E1DF] via-[#F4D3D2] to-[#E9C3C2] p-8 sm:p-12 lg:p-14 border border-[#DEC5C2] shadow-luxury">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div className="md:col-span-7 space-y-4 relative z-10">
+              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-[#7A4E5A]">
+                <span>THE K-BEAUTY EDIT</span>
+                <span className="w-8 h-[1px] bg-[#7A4E5A] opacity-40" />
+              </div>
+
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-black leading-tight">
+                K-Beauty Favourites
+              </h2>
+
+              <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-sans max-w-lg">
+                Glow-boosting skincare from Korea's most loved brands. Fermented extracts, calming centella, and barrier-first moisture essentials.
+              </p>
+
+              <div className="pt-2">
+                <Link
+                  to="/collection/k-beauty"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-black text-white text-xs font-bold uppercase tracking-widest hover:bg-[#7A4E5A] transition-all shadow-md group"
+                >
+                  <span>Shop K-Beauty</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
             </div>
 
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-black leading-tight">
-              K-Beauty Favourites
-            </h2>
-
-            <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-sans">
-              Glow-boosting skincare from Korea's most loved brands. Fermented extracts, calming centella, and patented moisture technologies.
-            </p>
-
-            <div className="pt-2">
-              <Link
-                to="/collection/k-beauty"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-black text-white text-xs font-bold uppercase tracking-widest hover:bg-[#7A4E5A] transition-all shadow-md group"
-              >
-                <span>Shop K-Beauty</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
+            <div className="md:col-span-5 hidden md:flex justify-end">
+              <div className="w-72 h-72 rounded-2xl overflow-hidden shadow-xl border-4 border-white/60">
+                <img
+                  src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?q=80&w=800&auto=format&fit=crop"
+                  alt="Korean skincare collection"
+                  loading="lazy"
+                  onError={handleImageError}
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
-          </div>
-
-          {/* Visual Product Accents on Right */}
-          <div className="absolute right-0 bottom-0 top-0 w-1/2 hidden md:flex items-center justify-end pr-8 pointer-events-none opacity-90">
-            <img
-              src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop"
-              alt="Korean Skincare Bottles"
-              className="max-h-80 object-contain rounded-2xl shadow-xl drop-shadow-2xl"
-            />
           </div>
         </div>
       </section>
 
       {/* 6. New Arrivals */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-end justify-between gap-2 mb-6">
           <div>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-black tracking-tight">
               New Arrivals
             </h2>
-            <p className="text-xs text-gray-500 mt-1">Freshly stocked international & Korean arrivals</p>
+            <p className="text-xs text-gray-500 mt-1">
+              Freshly added international & Korean beauty picks
+            </p>
           </div>
           <Link
             to="/collection/new-arrivals"
@@ -277,7 +292,7 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
           {newArrivals.map((product) => (
             <ProductCard
               key={product.id}
@@ -306,16 +321,16 @@ export const HomePage: React.FC = () => {
               <Link
                 key={concern.title}
                 to={`/collection/all?concern=${encodeURIComponent(concern.query)}`}
-                className="flex items-center gap-3 p-4 rounded-2xl bg-white border border-[#E8D6C9] hover:border-[#7A4E5A] hover:bg-[#FAF7F5] transition-all group shadow-xs"
+                className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-white border border-[#E8D6C9] hover:border-[#7A4E5A] hover:bg-[#FAF7F5] transition-all group shadow-xs"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#F9F7F4] flex items-center justify-center text-[#7A4E5A] group-hover:bg-[#7A4E5A] group-hover:text-white transition-colors flex-shrink-0">
-                  <Icon className="w-5 h-5" />
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F9F7F4] flex items-center justify-center text-[#7A4E5A] group-hover:bg-[#7A4E5A] group-hover:text-white transition-colors flex-shrink-0">
+                  <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <div className="text-left">
-                  <h4 className="text-xs font-bold text-black group-hover:text-[#7A4E5A] transition-colors">
+                <div className="text-left min-w-0">
+                  <h4 className="text-xs font-bold text-black group-hover:text-[#7A4E5A] transition-colors truncate">
                     {concern.title}
                   </h4>
-                  <span className="text-[10px] text-gray-400">View Routine →</span>
+                  <span className="text-[10px] text-gray-400">Explore →</span>
                 </div>
               </Link>
             );
@@ -326,17 +341,17 @@ export const HomePage: React.FC = () => {
       {/* 8. Promotional Dual Banners */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Banner A: Obsidian Dark Limited Offer */}
-          <div className="relative rounded-3xl bg-[#000000] text-white p-8 sm:p-10 flex flex-col justify-between min-h-[260px] overflow-hidden shadow-xl border border-gray-900 group">
-            <div className="relative z-10 space-y-2">
+          {/* Banner A */}
+          <div className="relative rounded-3xl bg-[#000000] text-white p-8 sm:p-10 flex flex-col justify-between min-h-[250px] overflow-hidden shadow-xl border border-gray-900 group">
+            <div className="relative z-10 space-y-2 max-w-[75%]">
               <span className="text-[10px] font-bold uppercase tracking-widest text-[#DEC5C2]">
                 LIMITED TIME OFFER
               </span>
               <h3 className="font-serif text-3xl sm:text-4xl font-bold uppercase leading-tight">
                 UP TO 30% OFF
               </h3>
-              <p className="text-xs sm:text-sm text-gray-300 max-w-xs font-normal">
-                On Selected Beauty Favourites, cult toners & viral lip glazes.
+              <p className="text-xs sm:text-sm text-gray-300 font-normal">
+                On selected skincare favourites, cult toners & lip tints.
               </p>
             </div>
             <div className="relative z-10 pt-6">
@@ -349,27 +364,28 @@ export const HomePage: React.FC = () => {
               </Link>
             </div>
 
-            {/* Decorative background image */}
-            <div className="absolute right-0 bottom-0 top-0 w-1/2 opacity-25 group-hover:opacity-35 transition-opacity pointer-events-none">
+            <div className="absolute right-0 bottom-0 top-0 w-1/2 opacity-30 group-hover:opacity-40 transition-opacity pointer-events-none">
               <img
-                src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=600&auto=format&fit=crop"
-                alt="Offers"
+                src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?q=80&w=600&auto=format&fit=crop"
+                alt="Seasonal beauty offers"
+                loading="lazy"
+                onError={handleImageError}
                 className="w-full h-full object-cover"
               />
             </div>
           </div>
 
-          {/* Banner B: Soft Nude / Rose Taupe Bundle */}
-          <div className="relative rounded-3xl bg-gradient-to-r from-[#F5ECE5] to-[#E8D6C9] p-8 sm:p-10 flex flex-col justify-between min-h-[260px] overflow-hidden shadow-xl border border-[#D5BCAB] group">
-            <div className="relative z-10 space-y-2">
+          {/* Banner B */}
+          <div className="relative rounded-3xl bg-gradient-to-r from-[#F5ECE5] to-[#E8D6C9] p-8 sm:p-10 flex flex-col justify-between min-h-[250px] overflow-hidden shadow-xl border border-[#D5BCAB] group">
+            <div className="relative z-10 space-y-2 max-w-[75%]">
               <span className="text-[10px] font-bold uppercase tracking-widest text-[#7A4E5A]">
                 CURATED SETS
               </span>
               <h3 className="font-serif text-3xl sm:text-4xl font-bold text-black uppercase leading-tight">
                 Bundle & Save
               </h3>
-              <p className="text-xs sm:text-sm text-gray-700 max-w-xs font-normal">
-                Build your complete AM/PM routine and save up to 20% compared to singles.
+              <p className="text-xs sm:text-sm text-gray-700 font-normal">
+                Build your routine and save up to 21% compared to buying singles.
               </p>
             </div>
             <div className="relative z-10 pt-6">
@@ -382,11 +398,12 @@ export const HomePage: React.FC = () => {
               </Link>
             </div>
 
-            {/* Decorative background image */}
-            <div className="absolute right-0 bottom-0 top-0 w-1/2 opacity-30 group-hover:opacity-40 transition-opacity pointer-events-none">
+            <div className="absolute right-0 bottom-0 top-0 w-1/2 opacity-35 group-hover:opacity-45 transition-opacity pointer-events-none">
               <img
-                src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=600&auto=format&fit=crop"
-                alt="Bundles"
+                src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=600&auto=format&fit=crop"
+                alt="Curated beauty gift sets"
+                loading="lazy"
+                onError={handleImageError}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -396,12 +413,14 @@ export const HomePage: React.FC = () => {
 
       {/* 9. The Beauty Journal */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-end justify-between gap-2 mb-6">
           <div>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-black tracking-tight">
               The Beauty Journal
             </h2>
-            <p className="text-xs text-gray-500 mt-1">Dermatologist insights, routine guides & trend breakdowns</p>
+            <p className="text-xs text-gray-500 mt-1">
+              Routine guides, ingredient insights & seasonal trends
+            </p>
           </div>
           <Link
             to="/journal"
@@ -413,130 +432,85 @@ export const HomePage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="group bg-white rounded-2xl overflow-hidden border border-[#E8D6C9] hover:shadow-luxury transition-all">
-            <div className="aspect-video w-full overflow-hidden bg-gray-100">
-              <img
-                src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop"
-                alt="Skincare 101"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-            </div>
-            <div className="p-5 space-y-2">
-              <span className="text-[10px] font-bold text-[#7A4E5A] uppercase tracking-widest">
-                Skincare Advice
-              </span>
-              <h3 className="font-serif text-lg font-bold text-black leading-snug group-hover:text-[#7A4E5A] transition-colors">
-                Skincare 101: Build a Routine That Works for Your Skin
-              </h3>
-              <p className="text-xs text-gray-500 line-clamp-2">
-                Understanding skin barrier resilience, ingredient compatibility, and simplifying your daily steps.
-              </p>
-              <Link
-                to="/journal/skincare-101-build-routine"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-black hover:text-[#7A4E5A] pt-1"
-              >
-                <span>Read More</span>
-                <ChevronRight className="w-3.5 h-3.5" />
+          {INITIAL_BLOG_POSTS.map((post) => (
+            <article
+              key={post.id}
+              className="group bg-white rounded-2xl overflow-hidden border border-[#E8D6C9] hover:shadow-luxury transition-all flex flex-col"
+            >
+              <Link to={`/journal/${post.slug}`} className="block aspect-video w-full overflow-hidden bg-[#FAF7F5]">
+                <img
+                  src={post.imageUrl}
+                  alt={post.title}
+                  loading="lazy"
+                  onError={handleImageError}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
               </Link>
-            </div>
-          </div>
-
-          <div className="group bg-white rounded-2xl overflow-hidden border border-[#E8D6C9] hover:shadow-luxury transition-all">
-            <div className="aspect-video w-full overflow-hidden bg-gray-100">
-              <img
-                src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=800&auto=format&fit=crop"
-                alt="Healthy Hair Habits"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-            </div>
-            <div className="p-5 space-y-2">
-              <span className="text-[10px] font-bold text-[#7A4E5A] uppercase tracking-widest">
-                Haircare Guide
-              </span>
-              <h3 className="font-serif text-lg font-bold text-black leading-snug group-hover:text-[#7A4E5A] transition-colors">
-                Healthy Hair Habits for Stronger, Shinier Hair
-              </h3>
-              <p className="text-xs text-gray-500 line-clamp-2">
-                How to counter hard municipal water damage and repair broken bonds with peptide hair oils.
-              </p>
-              <Link
-                to="/journal/healthy-hair-habits"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-black hover:text-[#7A4E5A] pt-1"
-              >
-                <span>Read More</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="group bg-white rounded-2xl overflow-hidden border border-[#E8D6C9] hover:shadow-luxury transition-all">
-            <div className="aspect-video w-full overflow-hidden bg-gray-100">
-              <img
-                src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=800&auto=format&fit=crop"
-                alt="Lip Trends"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-            </div>
-            <div className="p-5 space-y-2">
-              <span className="text-[10px] font-bold text-[#7A4E5A] uppercase tracking-widest">
-                Makeup Trends
-              </span>
-              <h3 className="font-serif text-lg font-bold text-black leading-snug group-hover:text-[#7A4E5A] transition-colors">
-                Lip Trends to Try This Season
-              </h3>
-              <p className="text-xs text-gray-500 line-clamp-2">
-                Tanghulu glazed finishes, hydrating overnight masks, and wearable Pakistani skin MLBB stains.
-              </p>
-              <Link
-                to="/journal/lip-trends-to-try"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-black hover:text-[#7A4E5A] pt-1"
-              >
-                <span>Read More</span>
-                <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div className="space-y-2">
+                  <span className="text-[10px] font-bold text-[#7A4E5A] uppercase tracking-widest">
+                    {post.category}
+                  </span>
+                  <Link to={`/journal/${post.slug}`}>
+                    <h3 className="font-serif text-lg font-bold text-black leading-snug group-hover:text-[#7A4E5A] transition-colors">
+                      {post.title}
+                    </h3>
+                  </Link>
+                  <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed">
+                    {post.excerpt}
+                  </p>
+                </div>
+                <Link
+                  to={`/journal/${post.slug}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-black hover:text-[#7A4E5A] pt-4 mt-auto"
+                >
+                  <span>Read More</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* 10. Trust Benefits Bar */}
+      {/* 10. Trust Benefits Bar (unique on homepage; Footer hides its copy on '/') */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl border border-[#E8D6C9] p-6 sm:p-8 shadow-sm">
+        <div className="bg-white rounded-3xl border border-[#E8D6C9] p-6 sm:p-8 shadow-xs">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
             <div className="flex flex-col items-center">
               <div className="w-12 h-12 rounded-full bg-[#FAF7F5] border border-[#E8D6C9] flex items-center justify-center text-[#7A4E5A] mb-3">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <h5 className="text-xs font-bold text-black uppercase tracking-wider">100% Original</h5>
-              <p className="text-[11px] text-gray-500 mt-1">Sourced from authorized distributors</p>
+              <p className="text-[11px] text-gray-500 mt-1">Authorized distributor sourcing</p>
             </div>
             <div className="flex flex-col items-center">
               <div className="w-12 h-12 rounded-full bg-[#FAF7F5] border border-[#E8D6C9] flex items-center justify-center text-[#7A4E5A] mb-3">
                 <Truck className="w-6 h-6" />
               </div>
               <h5 className="text-xs font-bold text-black uppercase tracking-wider">Nationwide Delivery</h5>
-              <p className="text-[11px] text-gray-500 mt-1">Express shipping across all cities</p>
+              <p className="text-[11px] text-gray-500 mt-1">Free over Rs. 5,000 across Pakistan</p>
             </div>
             <div className="flex flex-col items-center">
               <div className="w-12 h-12 rounded-full bg-[#FAF7F5] border border-[#E8D6C9] flex items-center justify-center text-[#7A4E5A] mb-3">
                 <RotateCcw className="w-6 h-6" />
               </div>
               <h5 className="text-xs font-bold text-black uppercase tracking-wider">Easy Returns</h5>
-              <p className="text-[11px] text-gray-500 mt-1">Hassle-free 7-day returns policy</p>
+              <p className="text-[11px] text-gray-500 mt-1">7-day unopened return policy</p>
             </div>
             <div className="flex flex-col items-center">
               <div className="w-12 h-12 rounded-full bg-[#FAF7F5] border border-[#E8D6C9] flex items-center justify-center text-[#7A4E5A] mb-3">
                 <CreditCard className="w-6 h-6" />
               </div>
-              <h5 className="text-xs font-bold text-black uppercase tracking-wider">Secure Payments</h5>
-              <p className="text-[11px] text-gray-500 mt-1">COD, Bank Transfer & Wallets</p>
+              <h5 className="text-xs font-bold text-black uppercase tracking-wider">Flexible Payments</h5>
+              <p className="text-[11px] text-gray-500 mt-1">COD, Bank Transfer & Cards</p>
             </div>
             <div className="flex flex-col items-center col-span-2 md:col-span-1">
               <div className="w-12 h-12 rounded-full bg-[#FAF7F5] border border-[#E8D6C9] flex items-center justify-center text-[#7A4E5A] mb-3">
                 <Headphones className="w-6 h-6" />
               </div>
               <h5 className="text-xs font-bold text-black uppercase tracking-wider">Dedicated Support</h5>
-              <p className="text-[11px] text-gray-500 mt-1">Beauty concierge at your service</p>
+              <p className="text-[11px] text-gray-500 mt-1">Beauty concierge Mon–Sat</p>
             </div>
           </div>
         </div>
@@ -544,8 +518,8 @@ export const HomePage: React.FC = () => {
 
       {/* 11. Newsletter Subscription */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-[#F5ECE5] border border-[#E8D6C9] p-8 sm:p-12 shadow-sm">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div className="rounded-3xl bg-[#F5ECE5] border border-[#E8D6C9] p-6 sm:p-10 lg:p-12 shadow-xs">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8">
             <div className="text-center lg:text-left space-y-2 max-w-xl">
               <span className="text-[10px] font-bold uppercase tracking-widest text-[#7A4E5A]">
                 EXCLUSIVE COMMUNITY
@@ -554,15 +528,19 @@ export const HomePage: React.FC = () => {
                 Stay in the Beauty Loop
               </h3>
               <p className="text-xs sm:text-sm text-gray-600 font-sans">
-                Get the latest launches, exclusive VIP secret flash offers and routine tips, straight to your inbox.
+                Get the latest launches, exclusive offers and beauty tips, straight to your inbox.
               </p>
             </div>
 
             <div className="w-full lg:w-auto flex-1 max-w-md">
-              {newsletterSubmitted ? (
+              {newsletterStatus !== 'idle' ? (
                 <div className="p-4 rounded-2xl bg-white border border-green-300 text-green-800 text-center text-xs font-semibold flex items-center justify-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-green-600" />
-                  <span>Welcome to the CosmeticsOnline VIP club! Check your inbox for a Rs. 500 voucher.</span>
+                  <CheckCircle2 className="w-4 h-4 text-green-600 flex-shrink-0" />
+                  <span>
+                    {newsletterStatus === 'exists'
+                      ? 'You are already subscribed to the Beauty Loop.'
+                      : 'Subscribed! Use code BEAUTY10 for 10% off orders over Rs. 3,000.'}
+                  </span>
                 </div>
               ) : (
                 <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-2">
@@ -574,6 +552,7 @@ export const HomePage: React.FC = () => {
                       value={newsletterEmail}
                       onChange={(e) => setNewsletterEmail(e.target.value)}
                       placeholder="Enter your email address"
+                      aria-label="Email address for newsletter"
                       className="w-full pl-10 pr-4 py-3 rounded-full bg-white border border-[#E8D6C9] text-xs text-black placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black"
                     />
                   </div>
@@ -590,11 +569,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Quick View Modal */}
-      <QuickViewModal
-        product={quickViewProduct}
-        onClose={() => setQuickViewProduct(null)}
-      />
+      <QuickViewModal product={quickViewProduct} onClose={() => setQuickViewProduct(null)} />
     </div>
   );
 };

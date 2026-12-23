@@ -1,20 +1,27 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, ShoppingBag, Trash2, ArrowRight } from 'lucide-react';
+import { Heart, ShoppingBag, ArrowRight } from 'lucide-react';
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
 import { ProductCard } from '../components/product/ProductCard';
+import { pluralize } from '../utils/format';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const WishlistPage: React.FC = () => {
-  const { wishlist, clearWishlist, removeFromWishlist } = useWishlist();
+  useDocumentTitle('My Wishlist');
+
+  const { wishlist, clearWishlist } = useWishlist();
   const { addToCart, openCart } = useCart();
 
   const handleMoveAllToBag = () => {
-    wishlist.forEach((item) => {
-      addToCart(item.product, 1);
+    const inStockItems = wishlist.filter((i) => i.product.inStock);
+    inStockItems.forEach((item) => {
+      addToCart(item.product, 1, undefined, false);
     });
-    clearWishlist();
-    openCart();
+    if (inStockItems.length > 0) {
+      clearWishlist();
+      openCart();
+    }
   };
 
   if (wishlist.length === 0) {
@@ -24,7 +31,9 @@ export const WishlistPage: React.FC = () => {
           <div className="w-16 h-16 rounded-full bg-[#FAF7F5] flex items-center justify-center mx-auto mb-4 text-[#7A4E5A]">
             <Heart className="w-8 h-8" />
           </div>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-black mb-2">Your Wishlist is Empty</h2>
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-black mb-2">
+            Your Wishlist is Empty
+          </h1>
           <p className="text-xs text-gray-500 mb-6 leading-relaxed">
             Save your favorite beauty formulas, viral toners, and luxury scents to purchase whenever you're ready.
           </p>
@@ -42,7 +51,6 @@ export const WishlistPage: React.FC = () => {
 
   return (
     <div className="w-full bg-[#F9F7F4] min-h-screen pb-20">
-      {/* Breadcrumb */}
       <div className="border-b border-[#E8D6C9]/80 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 text-xs text-gray-500 flex items-center gap-2">
           <Link to="/" className="hover:text-black">Home</Link>
@@ -55,9 +63,9 @@ export const WishlistPage: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-4 border-b border-[#E8D6C9]">
           <div>
             <h1 className="font-serif text-3xl sm:text-4xl font-bold text-black uppercase">
-              My Wishlist ({wishlist.length})
+              My Wishlist ({pluralize(wishlist.length, 'item')})
             </h1>
-            <p className="text-xs text-gray-500 mt-1">Saved beauty essentials & wishlist favorites</p>
+            <p className="text-xs text-gray-500 mt-1">Saved beauty essentials & favourites</p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -76,12 +84,9 @@ export const WishlistPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Grid of Wishlist Products */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
           {wishlist.map((item) => (
-            <div key={item.product.id} className="relative">
-              <ProductCard product={item.product} />
-            </div>
+            <ProductCard key={item.product.id} product={item.product} />
           ))}
         </div>
       </div>

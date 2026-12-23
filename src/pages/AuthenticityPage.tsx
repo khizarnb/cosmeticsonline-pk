@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, CheckCircle2, Sparkles, QrCode, FileCheck, ArrowRight } from 'lucide-react';
+import { ShieldCheck, QrCode, FileCheck, ArrowRight } from 'lucide-react';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const AuthenticityPage: React.FC = () => {
+  useDocumentTitle('Authenticity Guarantee', 'Learn how CosmeticsOnline.pk verifies batch codes, seals, and sourcing for beauty products in Pakistan.');
   return (
     <div className="w-full bg-[#F9F7F4] min-h-screen pb-20">
       <div className="border-b border-[#E8D6C9]/80 bg-white">

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://cosmeticsonline-pk.vercel.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/collection/all</loc><priority>0.9</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/collection/skincare</loc><priority>0.9</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/collection/k-beauty</loc><priority>0.9</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/collection/makeup</loc><priority>0.8</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/collection/haircare</loc><priority>0.8</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/collection/fragrance</loc><priority>0.8</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/collection/gift-sets</loc><priority>0.8</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/collection/new-arrivals</loc><priority>0.8</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/collection/offers</loc><priority>0.8</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/brands</loc><priority>0.8</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/journal</loc><priority>0.7</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/about</loc><priority>0.6</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/authenticity</loc><priority>0.6</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/contact</loc><priority>0.6</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/faqs</loc><priority>0.6</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/shipping</loc><priority>0.5</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/returns</loc><priority>0.5</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/track-order</loc><priority>0.5</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/privacy</loc><priority>0.4</priority></url>
+  <url><loc>https://cosmeticsonline-pk.vercel.app/terms</loc><priority>0.4</priority></url>
+</urlset>

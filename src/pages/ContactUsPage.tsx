@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Send, MessageCircle, CheckCircle2 } from 'lucide-react';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const ContactUsPage: React.FC = () => {
+  useDocumentTitle('Contact Concierge', 'Reach the CosmeticsOnline.pk beauty concierge for routine advice, order updates, and gifting inquiries.');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -98,10 +100,23 @@ export const ContactUsPage: React.FC = () => {
             {submitted ? (
               <div className="py-12 text-center space-y-3">
                 <CheckCircle2 className="w-12 h-12 text-green-600 mx-auto" />
-                <h3 className="font-serif text-2xl font-bold text-black">Message Received!</h3>
-                <p className="text-xs text-gray-600 max-w-sm mx-auto">
-                  Thank you for reaching out. One of our senior beauty advisors will respond to your enquiry shortly.
+                <h3 className="font-serif text-2xl font-bold text-black">Demo Message Recorded</h3>
+                <p className="text-xs text-gray-600 max-w-sm mx-auto leading-relaxed">
+                  Thank you, <span className="font-semibold text-black">{name || 'guest'}</span>. This storefront is currently running in demo mode, so no email was dispatched. Connect a backend or form endpoint to receive live customer inquiries.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setName('');
+                    setEmail('');
+                    setPhone('');
+                    setMessage('');
+                  }}
+                  className="mt-2 inline-flex px-6 py-2.5 rounded-full border border-[#E8D6C9] text-xs font-bold uppercase tracking-wider text-black hover:border-black transition-colors"
+                >
+                  Send Another Inquiry
+                </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4 text-xs">
@@ -164,6 +179,9 @@ export const ContactUsPage: React.FC = () => {
                   <Send className="w-3.5 h-3.5" />
                   <span>Send Message</span>
                 </button>
+                <p className="text-[10px] text-gray-400 text-center">
+                  Demo storefront notice: form submissions are previewed locally and are not emailed.
+                </p>
               </form>
             )}
           </div>

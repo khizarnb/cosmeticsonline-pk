@@ -1,156 +1,211 @@
 import { Product, Brand, BlogPost, Coupon, Order } from '../types';
 
+/**
+ * Verified 200 OK beauty, skincare, makeup, haircare & fragrance photography pool.
+ * Sample/demo catalog data — replace with authorized catalog assets before live launch.
+ */
+const IMG = {
+  // Skincare & Serums
+  skincareSet: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop',
+  creamWhite: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800&auto=format&fit=crop',
+  lipMask: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=800&auto=format&fit=crop',
+  serumDropper: 'https://images.unsplash.com/photo-1617897903246-719242758050?q=80&w=800&auto=format&fit=crop',
+  facialCare: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=800&auto=format&fit=crop',
+  botanicalOil: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=800&auto=format&fit=crop',
+  minimalBottle: 'https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=800&auto=format&fit=crop',
+  luxuryCream: 'https://images.unsplash.com/photo-1612817288484-6f916006741a?q=80&w=800&auto=format&fit=crop',
+  cleanSerum: 'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?q=80&w=800&auto=format&fit=crop',
+  skincareRoutine: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?q=80&w=800&auto=format&fit=crop',
+  pinkGlow: 'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?q=80&w=800&auto=format&fit=crop',
+  centellaWater: 'https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?q=80&w=800&auto=format&fit=crop',
+  cleanserSpa: 'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?q=80&w=800&auto=format&fit=crop',
+  // Makeup
+  lipstick: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=800&auto=format&fit=crop',
+  makeupFlat: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=800&auto=format&fit=crop',
+  eyeshadow: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800&auto=format&fit=crop',
+  blushBrush: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop',
+  compactGlam: 'https://images.unsplash.com/photo-1583241800698-e8ab01830a07?q=80&w=800&auto=format&fit=crop',
+  foundationDrop: 'https://images.unsplash.com/photo-1631730486572-226d1f595b68?q=80&w=800&auto=format&fit=crop',
+  // Haircare
+  hairOil: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?q=80&w=800&auto=format&fit=crop',
+  hairCare: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=800&auto=format&fit=crop',
+  hairMask: 'https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=800&auto=format&fit=crop',
+  // Fragrance
+  perfumeDark: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=800&auto=format&fit=crop',
+  perfumeGold: 'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=800&auto=format&fit=crop',
+  perfumeMinimal: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?q=80&w=800&auto=format&fit=crop',
+  perfumeRose: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=800&auto=format&fit=crop',
+  // Gift Sets
+  giftBox: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=800&auto=format&fit=crop',
+  trioSpa: 'https://images.unsplash.com/photo-1567721913486-6585f069b332?q=80&w=800&auto=format&fit=crop',
+};
+
 export const INITIAL_BRANDS: Brand[] = [
   {
     id: 'cosrx',
     name: 'COSRX',
     slug: 'cosrx',
     origin: 'South Korea',
-    bannerUrl: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=1200&auto=format&fit=crop',
-    description: 'COSRX is a cult-favourite Korean skincare brand focused on high-concentration active ingredients and gentle, effective formulations for sensitive and acne-prone skin.',
+    bannerUrl: IMG.creamWhite,
+    description:
+      'COSRX is a cult-favourite Korean skincare brand focused on high-concentration active ingredients and gentle, effective formulations for sensitive and acne-prone skin.',
     isFeatured: true,
-    productCount: 14,
+    productCount: 0,
   },
   {
     id: 'the-ordinary',
     name: 'The Ordinary',
     slug: 'the-ordinary',
     origin: 'Canada',
-    bannerUrl: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1200&auto=format&fit=crop',
-    description: 'Clinical formulations with integrity. The Ordinary offers targeted, science-backed treatments at accessible price points.',
+    bannerUrl: IMG.serumDropper,
+    description:
+      'Clinical formulations with integrity. The Ordinary offers targeted, science-backed treatments at accessible price points.',
     isFeatured: true,
-    productCount: 18,
+    productCount: 0,
   },
   {
     id: 'laneige',
     name: 'LANEIGE',
     slug: 'laneige',
     origin: 'South Korea',
-    bannerUrl: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=1200&auto=format&fit=crop',
-    description: 'Global water science leader renowned for barrier-boosting moisture and world-famous Lip Sleeping Masks.',
+    bannerUrl: IMG.lipMask,
+    description:
+      'Global water science leader renowned for barrier-boosting moisture and world-famous Lip Sleeping Masks.',
     isFeatured: true,
-    productCount: 12,
+    productCount: 0,
   },
   {
     id: 'anua',
     name: 'Anua',
     slug: 'anua',
     origin: 'South Korea',
-    bannerUrl: 'https://images.unsplash.com/photo-1608248597359-bb43640b3c66?q=80&w=1200&auto=format&fit=crop',
-    description: 'Simple, pure formulations starring soothing natural ingredients like Heartleaf to bring peace and calm to irritated skin.',
+    bannerUrl: IMG.cleanSerum,
+    description:
+      'Simple, pure formulations starring soothing natural ingredients like Heartleaf to bring peace and calm to irritated skin.',
     isFeatured: true,
-    productCount: 8,
+    productCount: 0,
   },
   {
     id: 'beauty-of-joseon',
     name: 'Beauty of Joseon',
     slug: 'beauty-of-joseon',
     origin: 'South Korea',
-    bannerUrl: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=1200&auto=format&fit=crop',
-    description: 'Reinterpreting traditional Korean Hanbang herbal wisdom with modern dermatological science for radiant, glass-like skin.',
+    bannerUrl: IMG.facialCare,
+    description:
+      'Reinterpreting traditional Korean Hanbang herbal wisdom with modern dermatological science for radiant, glass-like skin.',
     isFeatured: true,
-    productCount: 11,
+    productCount: 0,
   },
   {
     id: 'missha',
     name: 'MISSHA',
     slug: 'missha',
     origin: 'South Korea',
-    bannerUrl: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1200&auto=format&fit=crop',
-    description: 'Pioneers in high-efficacy anti-aging ampoules and BB creams, loved across Asia for over two decades.',
+    bannerUrl: IMG.luxuryCream,
+    description:
+      'Pioneers in high-efficacy anti-aging ampoules and BB creams, loved across Asia for over two decades.',
     isFeatured: true,
-    productCount: 9,
+    productCount: 0,
   },
   {
     id: 'dalba',
     name: "d'Alba",
     slug: 'dalba',
     origin: 'South Korea & Italy',
-    bannerUrl: 'https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=1200&auto=format&fit=crop',
-    description: 'Luxurious Italian White Truffle infused glow skincare and the globally viral First Spray Serum.',
+    bannerUrl: IMG.minimalBottle,
+    description:
+      'Luxurious Italian White Truffle infused glow skincare and the globally viral First Spray Serum.',
     isFeatured: true,
-    productCount: 6,
+    productCount: 0,
   },
   {
     id: 'klairs',
     name: 'Dear Klairs',
     slug: 'klairs',
     origin: 'South Korea',
-    bannerUrl: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=1200&auto=format&fit=crop',
-    description: 'Simple but enough. Cruelty-free, vegan-friendly skincare meticulously crafted for even the most reactive skin.',
+    bannerUrl: IMG.botanicalOil,
+    description:
+      'Simple but enough. Cruelty-free, vegan-friendly skincare meticulously crafted for even the most reactive skin.',
     isFeatured: true,
-    productCount: 7,
+    productCount: 0,
   },
   {
     id: 'skin1004',
     name: 'Skin1004',
     slug: 'skin1004',
     origin: 'South Korea',
-    bannerUrl: 'https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?q=80&w=1200&auto=format&fit=crop',
-    description: 'Pure Centella Asiatica harvested from the untouched nature of Madagascar for ultimate barrier relief and healing.',
+    bannerUrl: IMG.centellaWater,
+    description:
+      'Pure Centella Asiatica harvested from the untouched nature of Madagascar for ultimate barrier relief and healing.',
     isFeatured: false,
-    productCount: 5,
+    productCount: 0,
   },
   {
     id: 'round-lab',
     name: 'Round Lab',
     slug: 'round-lab',
     origin: 'South Korea',
-    bannerUrl: 'https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?q=80&w=1200&auto=format&fit=crop',
-    description: 'Clean K-Beauty formulated with natural mineral-rich Korean ingredients such as Inje Silver Birch Sap and Dokdo Island deep sea water.',
+    bannerUrl: IMG.cleanserSpa,
+    description:
+      'Clean K-Beauty formulated with natural mineral-rich Korean ingredients such as Inje Silver Birch Sap and Dokdo Island deep sea water.',
     isFeatured: false,
-    productCount: 6,
+    productCount: 0,
   },
   {
     id: 'romand',
     name: 'Rom&nd',
     slug: 'romand',
     origin: 'South Korea',
-    bannerUrl: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=1200&auto=format&fit=crop',
-    description: 'Trendy Korean cosmetics brand famous for viral lip tints, soft matte cushion compacts, and editorial eye palettes.',
+    bannerUrl: IMG.lipstick,
+    description:
+      'Trendy Korean cosmetics brand famous for viral lip tints, soft matte cushion compacts, and editorial eye palettes.',
     isFeatured: false,
-    productCount: 8,
+    productCount: 0,
   },
   {
     id: 'torriden',
     name: 'Torriden',
     slug: 'torriden',
     origin: 'South Korea',
-    bannerUrl: 'https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?q=80&w=1200&auto=format&fit=crop',
-    description: 'Award-winning low molecular hyaluronic acid treatments focused on deep hydration without heaviness.',
+    bannerUrl: IMG.pinkGlow,
+    description:
+      'Award-winning low molecular hyaluronic acid treatments focused on deep hydration without heaviness.',
     isFeatured: false,
-    productCount: 4,
+    productCount: 0,
   },
   {
     id: 'dr-althea',
     name: 'Dr. Althea',
     slug: 'dr-althea',
     origin: 'South Korea',
-    bannerUrl: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=1200&auto=format&fit=crop',
-    description: 'Dermatological relief treatments designed to restore compromised moisture barriers and soothe redness.',
+    bannerUrl: IMG.skincareRoutine,
+    description:
+      'Dermatological relief treatments designed to restore compromised moisture barriers and soothe redness.',
     isFeatured: false,
-    productCount: 4,
+    productCount: 0,
   },
   {
     id: 'olaplex',
     name: 'Olaplex',
     slug: 'olaplex',
     origin: 'USA',
-    bannerUrl: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?q=80&w=1200&auto=format&fit=crop',
-    description: 'Patented bond-building hair technology that repairs extreme damage from chemical treatments and heat styling.',
+    bannerUrl: IMG.hairOil,
+    description:
+      'Patented bond-building hair technology that repairs extreme damage from chemical treatments and heat styling.',
     isFeatured: false,
-    productCount: 5,
+    productCount: 0,
   },
   {
     id: 'dior',
     name: 'Dior',
     slug: 'dior',
     origin: 'France',
-    bannerUrl: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1200&auto=format&fit=crop',
-    description: 'Legendary French haute couture house presenting timeless luxury fragrances, skincare and runway makeup.',
+    bannerUrl: IMG.perfumeDark,
+    description:
+      'Legendary French haute couture house presenting timeless luxury fragrances, skincare and runway makeup.',
     isFeatured: false,
-    productCount: 6,
-  }
+    productCount: 0,
+  },
 ];
 
 export const INITIAL_PRODUCTS: Product[] = [
@@ -166,32 +221,31 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 20,
     rating: 4.9,
     reviewCount: 2317,
-    images: [
-      'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1608248597359-bb43640b3c66?q=80&w=800&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.creamWhite, IMG.cleanSerum, IMG.skincareSet],
+    thumbnail: IMG.creamWhite,
     isBestseller: true,
     isFeatured: true,
     inStock: true,
     stockQuantity: 45,
     skinType: ['All Skin Types', 'Dry', 'Combination', 'Sensitive'],
     skinConcern: ['Hydration', 'Barrier Repair', 'Acne & Breakouts'],
-    description: 'Enriched with 96.3% skin-boosting snail secretion filtrate, this lightweight essence nourishes, repairs, and revitalizes dry and depleted skin without feeling sticky. Provides deep moisture, accelerates recovery from acne scars, and bestows an unmistakable dewy glow.',
+    description:
+      'Enriched with 96.3% skin-boosting snail secretion filtrate, this lightweight essence nourishes, repairs, and revitalizes dry and depleted skin without feeling sticky. Provides deep moisture, accelerates recovery from post-blemish marks, and delivers a dewy glass-skin finish.',
     keyBenefits: [
       '96.3% Snail Secretion Filtrate for deep cellular repair',
-      'Fades dark spots and improves skin texture',
+      'Helps fade dark marks and smooth uneven skin texture',
       'Plumps skin with lasting moisture without clogging pores',
-      'Hypoallergenic, fragrance-free, and dermatologist-tested'
+      'Fragrance-free and suitable for sensitive skin',
     ],
-    howToUse: 'After cleansing and toning, dispense 2-3 pumps onto palms and gently pat across the face and neck until fully absorbed. Follow with your favourite moisturizer.',
-    ingredients: 'Snail Secretion Filtrate, Betaine, Butylene Glycol, 1,2-Hexanediol, Sodium Polyacrylate, Phenoxyethanol, Sodium Hyaluronate, Allantoin, Ethyl Hexanediol, Carbomer, Panthenol, Arginine.',
+    howToUse:
+      'After cleansing and toning, dispense 2-3 pumps onto palms and gently pat across the face and neck until fully absorbed. Follow with your favourite moisturizer.',
+    ingredients:
+      'Snail Secretion Filtrate, Betaine, Butylene Glycol, 1,2-Hexanediol, Sodium Polyacrylate, Phenoxyethanol, Sodium Hyaluronate, Allantoin, Ethyl Hexanediol, Carbomer, Panthenol, Arginine.',
     specifications: {
-      'Volume': '100ml / 3.38 fl. oz.',
+      Volume: '100ml / 3.38 fl. oz.',
       'Country of Origin': 'South Korea',
-      'Formulation': 'Lightweight gel-essence',
-      'Authenticity': '100% Genuine with Original QR Security Seal'
+      Formulation: 'Lightweight gel-essence',
+      Listing: 'Demo sample catalog item',
     },
     reviews: [
       {
@@ -199,20 +253,22 @@ export const INITIAL_PRODUCTS: Product[] = [
         author: 'Ayesha Malik (Lahore)',
         rating: 5,
         date: '14 Nov 2026',
-        title: 'Miracle worker for dry acne-prone skin!',
-        comment: 'I ordered from CosmeticsOnline.pk and received genuine product with batch code in 2 days. My skin has never looked so smooth and hydrated.',
-        verifiedBuyer: true
+        title: 'Love the hydration for dry skin',
+        comment:
+          'Absorbs smoothly with zero stickiness and layers nicely under moisturizer and sunscreen. Great experience overall.',
+        verifiedBuyer: true,
       },
       {
         id: 'r2',
         author: 'Zainab Khan (Karachi)',
         rating: 5,
         date: '02 Nov 2026',
-        title: 'Authentic product, fast delivery',
-        comment: '100% authentic COSRX. In Karachi humidity it hydrates without any greasy film. Must have!',
-        verifiedBuyer: true
-      }
-    ]
+        title: 'Lightweight even in humidity',
+        comment:
+          'In Karachi humidity it hydrates comfortably without leaving a greasy film. Sample review entry for demo catalog.',
+        verifiedBuyer: true,
+      },
+    ],
   },
   {
     id: 'laneige-lip-sleeping-mask',
@@ -226,31 +282,31 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 15,
     rating: 4.9,
     reviewCount: 4102,
-    images: [
-      'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=800&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.lipMask, IMG.lipstick],
+    thumbnail: IMG.lipMask,
     isBestseller: true,
     isFeatured: true,
     inStock: true,
     stockQuantity: 60,
     skinType: ['All Skin Types'],
     skinConcern: ['Hydration', 'Sensitive Skin'],
-    description: 'An iconic leave-on overnight lip mask that melts away dead skin cells and delivers intensive moisture with its Berry Fruit Complex™, Vitamin C, and coconut oil infusion for baby-soft, plumper lips by morning.',
+    description:
+      'An iconic leave-on overnight lip mask that softens dry flakes and delivers intensive moisture with Berry Fruit Complex, Vitamin C, and soothing botanical butters for smooth lips by morning.',
     keyBenefits: [
-      'Berry Fruit Complex™ rich in antioxidants',
-      'Moisture Wrap™ technology locks in hydration all night',
-      'Eliminates chapping, flakiness, and roughness in one sleep',
-      'Sweet berry aroma with spatula included'
+      'Berry Fruit Complex rich in antioxidants',
+      'Moisture Wrap formula locks in hydration overnight',
+      'Helps eliminate chapping and dryness while you sleep',
+      'Includes hygienic mini applicator spatula',
     ],
-    howToUse: 'Before going to bed, apply an adequate amount to the lips using the included spatula. Gently wipe clean with a tissue or cotton pad the next morning.',
-    ingredients: 'Diisostearyl Malate, Hydrogenated Polyisobutene, Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Polybutene, Shea Butter, Synthetic Wax, Candelilla Cera, Astrocaryum Murumuru Seed Butter, Raspberry/Strawberry/Cranberry Fruit Extracts.',
+    howToUse:
+      'Before going to bed, apply a generous layer to the lips using the included spatula. Gently wipe clean with a tissue or cotton pad the next morning.',
+    ingredients:
+      'Diisostearyl Malate, Hydrogenated Polyisobutene, Phytosteryl/Isostearyl/Cetyl/Stearyl/Behenyl Dimer Dilinoleate, Polybutene, Shea Butter, Synthetic Wax, Astrocaryum Murumuru Seed Butter, Berry Fruit Extracts.',
     specifications: {
       'Net Weight': '20g',
-      'Flavour': 'Sweet Berry',
-      'Origin': 'South Korea'
-    }
+      Flavour: 'Sweet Berry',
+      Origin: 'South Korea',
+    },
   },
   {
     id: 'ordinary-niacinamide-zinc',
@@ -264,31 +320,31 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 25,
     rating: 4.8,
     reviewCount: 6441,
-    images: [
-      'https://images.unsplash.com/photo-1608248597359-bb43640b3c66?q=80&w=800&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1608248597359-bb43640b3c66?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.serumDropper, IMG.cleanSerum],
+    thumbnail: IMG.serumDropper,
     isBestseller: true,
     isFeatured: true,
     inStock: true,
     stockQuantity: 80,
     skinType: ['Oily', 'Combination', 'All Skin Types'],
     skinConcern: ['Acne & Breakouts', 'Brightening'],
-    description: 'A high-strength vitamin and mineral blemish formula that visibly targets skin blemishes, controls excess sebum secretion, and refines enlarged pores.',
+    description:
+      'A high-strength vitamin and mineral blemish formula that visibly targets uneven tone, balances excess sebum, and refines the appearance of enlarged pores.',
     keyBenefits: [
       '10% pure Niacinamide (Vitamin B3) for clarity & tone',
       '1% Zinc PCA to balance visible sebum activity',
-      'Helps prevent future congestion and breakouts',
-      'Water-based lightweight serum'
+      'Helps minimize congestion and dullness',
+      'Water-based lightweight serum',
     ],
-    howToUse: 'Apply a few drops to the entire face morning and evening before heavier creams. If irritation occurs, cease use and consult a physician.',
-    ingredients: 'Aqua (Water), Niacinamide, Pentylene Glycol, Zinc PCA, Dimethyl Isosorbide, Tamarindus Indica Seed Gum, Xanthan gum, Isoceteth-20, Ethoxydiglycol, Phenoxyethanol, Chlorphenesin.',
+    howToUse:
+      'Apply a few drops to the entire face morning and evening before heavier creams. If irritation occurs, reduce frequency or cease use.',
+    ingredients:
+      'Aqua (Water), Niacinamide, Pentylene Glycol, Zinc PCA, Dimethyl Isosorbide, Tamarindus Indica Seed Gum, Xanthan gum, Isoceteth-20, Ethoxydiglycol, Phenoxyethanol, Chlorphenesin.',
     specifications: {
-      'Volume': '30ml',
-      'pH': '5.0 - 6.5',
-      'Origin': 'Canada'
-    }
+      Volume: '30ml',
+      pH: '5.0 - 6.5',
+      Origin: 'Canada',
+    },
   },
   {
     id: 'anua-heartleaf-77-toner',
@@ -302,30 +358,30 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 10,
     rating: 4.8,
     reviewCount: 1935,
-    images: [
-      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=800&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.cleanSerum, IMG.facialCare],
+    thumbnail: IMG.cleanSerum,
     isBestseller: true,
     isFeatured: true,
     inStock: true,
     stockQuantity: 34,
     skinType: ['Sensitive', 'Acne-Prone', 'All Skin Types'],
     skinConcern: ['Acne & Breakouts', 'Sensitive Skin', 'Barrier Repair'],
-    description: 'Korea’s #1 viral soothing toner formulated with 77% Houttuynia Cordata Extract to calm irritation, cool inflamed breakouts, and restore moisture balance.',
+    description:
+      'A viral soothing toner formulated with 77% Houttuynia Cordata (Heartleaf) Extract to calm irritation, cool redness, and maintain a healthy moisture balance.',
     keyBenefits: [
-      '77% Heartleaf extract grown and harvested in Korea',
-      'Immediately reduces redness and heat sensations',
-      'Sub-acidic pH 5.5 to protect the acid mantle',
-      'Non-comedogenic tested, zero sticky residue'
+      '77% Heartleaf extract for soothing relief',
+      'Helps calm visible redness and sensitivity',
+      'Sub-acidic pH 5.5 supports the skin barrier',
+      'Lightweight, zero sticky residue',
     ],
-    howToUse: 'After cleansing, pour onto a cotton pad and gently swipe across the skin, or pour onto palms and pat in layers for the 7-skin method.',
-    ingredients: 'Houttuynia Cordata Extract (77%), Purified Water, 1,2-Hexanediol, Glycerin, Betaine, Panthenol, Saccharum Officinarum (Sugarcane) Extract, Portulaca Oleracea Extract, Butylene Glycol, Vitex Agnus-Castus Extract, Chamomilla Recutita (Matricaria) Flower Extract.',
+    howToUse:
+      'After cleansing, pour onto a cotton pad and gently swipe across the skin, or pat 2-3 layers directly into skin with palms.',
+    ingredients:
+      'Houttuynia Cordata Extract (77%), Purified Water, 1,2-Hexanediol, Glycerin, Betaine, Panthenol, Saccharum Officinarum Extract, Portulaca Oleracea Extract, Butylene Glycol, Chamomilla Recutita Flower Extract.',
     specifications: {
-      'Volume': '250ml',
-      'Origin': 'South Korea'
-    }
+      Volume: '250ml',
+      Origin: 'South Korea',
+    },
   },
   {
     id: 'boj-relief-sun-rice-probiotics',
@@ -339,31 +395,31 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 20,
     rating: 4.9,
     reviewCount: 7214,
-    images: [
-      'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.facialCare, IMG.skincareSet],
+    thumbnail: IMG.facialCare,
     isBestseller: true,
     isFeatured: true,
     inStock: true,
     stockQuantity: 95,
     skinType: ['All Skin Types', 'Dry', 'Combination', 'Sensitive'],
     skinConcern: ['Sun Protection', 'Brightening', 'Hydration'],
-    description: 'A lightweight, moisturizing organic sunscreen that feels just like a soothing face lotion. Packed with 30% Rice Extract and grain fermented probiotics to nourish skin while delivering broad-spectrum SPF 50+ protection without white cast or pilling.',
+    description:
+      'A lightweight, moisturizing organic sunscreen that glides on like a soothing face lotion. Packed with 30% Rice Extract and grain fermented probiotics for broad-spectrum SPF 50+ protection without white cast.',
     keyBenefits: [
       'SPF 50+ PA++++ broad spectrum UVA & UVB protection',
-      '30% Rice Extract + Grain Fermented Extracts for hydration and brightness',
-      'Zero white cast, zero stickiness, no burning around eyes',
-      'Beautiful dewy finish that sits flawlessly under makeup'
+      '30% Rice Extract + Grain Fermented Extracts for glow',
+      'No white cast, stickiness, or pilling under makeup',
+      'Comfortable dewy finish for daily wear',
     ],
-    howToUse: 'At the final step of morning skincare, spread evenly across the face, neck, and ears 15 minutes before sun exposure. Reapply every 2 hours during direct outdoor activity.',
-    ingredients: 'Water, Oryza Sativa (Rice) Extract (30%), Dibutyl Adipate, Propanediol, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Polymethylsilsesquioxane, Ethylhexyl Triazone, Niacinamide, Methylene Bis-benzotriazolyl Tetramethylbutylphenol, Coco-caprylate/Caprate, Caprylyl Methicone, Diethylhexyl Butamido Triazone, Glycerin.',
+    howToUse:
+      'At the final step of morning skincare, spread evenly across face, neck, and ears 15 minutes before sun exposure. Reapply every 2 hours outdoors.',
+    ingredients:
+      'Water, Oryza Sativa (Rice) Extract (30%), Dibutyl Adipate, Propanediol, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Polymethylsilsesquioxane, Ethylhexyl Triazone, Niacinamide, Glycerin.',
     specifications: {
-      'Volume': '50ml',
+      Volume: '50ml',
       'SPF Rating': 'SPF50+ PA++++',
-      'Origin': 'South Korea'
-    }
+      Origin: 'South Korea',
+    },
   },
   {
     id: 'skin1004-centella-ampoule',
@@ -377,29 +433,28 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 11,
     rating: 4.8,
     reviewCount: 942,
-    images: [
-      'https://images.unsplash.com/photo-1608248597359-bb43640b3c66?q=80&w=800&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1608248597359-bb43640b3c66?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.botanicalOil, IMG.centellaWater],
+    thumbnail: IMG.botanicalOil,
     isNewArrival: true,
     isFeatured: true,
     inStock: true,
     stockQuantity: 28,
     skinType: ['Sensitive', 'All Skin Types'],
     skinConcern: ['Barrier Repair', 'Sensitive Skin', 'Hydration'],
-    description: 'Contains 100% pure Centella Asiatica Extract from Madagascar. Immediately calms sensitized skin, balances sebum, and locks in essential hydration for compromised skin barriers.',
+    description:
+      'Formulated with pure Centella Asiatica Extract from Madagascar to soothe sensitized skin, support moisture retention, and strengthen compromised barriers.',
     keyBenefits: [
-      'Single-ingredient formulation: 100% pure Centella Asiatica',
-      'Soothes irritated skin and acne redness quickly',
-      'Watery texture that absorbs in seconds with zero residue'
+      'Minimalist single-extract Centella Asiatica formula',
+      'Soothes irritated skin and post-acne redness',
+      'Watery texture absorbs rapidly with zero residue',
     ],
-    howToUse: 'Drop an appropriate amount with the dropper onto the face and pat gently into the skin until absorbed.',
+    howToUse:
+      'Apply 2-3 drops with the dropper onto cleansed, toned skin and pat gently until absorbed.',
     ingredients: '100% Centella Asiatica Extract.',
     specifications: {
-      'Volume': '55ml',
-      'Origin': 'South Korea'
-    }
+      Volume: '55ml',
+      Origin: 'South Korea',
+    },
   },
   {
     id: 'round-lab-birch-cream',
@@ -413,28 +468,29 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 12,
     rating: 4.9,
     reviewCount: 1104,
-    images: [
-      'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.cleanserSpa, IMG.luxuryCream],
+    thumbnail: IMG.cleanserSpa,
     isNewArrival: true,
     isFeatured: true,
     inStock: true,
     stockQuantity: 32,
     skinType: ['All Skin Types', 'Dehydrated', 'Combination'],
     skinConcern: ['Hydration', 'Barrier Repair'],
-    description: 'Enriched with Inje Silver Birch Sap and Vita Hyaluronic Acid to create a 48-hour moisture barrier without feeling greasy or heavy.',
+    description:
+      'Enriched with Inje Silver Birch Sap and Vita Hyaluronic Acid to deliver long-lasting moisture without heaviness or greasy shine.',
     keyBenefits: [
-      'Inje Birch Sap rich in 17 amino acids & minerals',
-      'Vita Hyaluronic acid capsules melt seamlessly into the skin',
-      'Non-sticky refreshing gel-cream formula'
+      'Inje Birch Sap rich in amino acids & minerals',
+      'Hyaluronic moisture capsules melt seamlessly into skin',
+      'Refreshing gel-cream finish ideal for warm climates',
     ],
-    howToUse: 'Apply as the final moisturizing step in your morning and evening skincare routine.',
-    ingredients: 'Water, Glycerin, Isononyl Isononanoate, Isododecane, Betula Platyphylla Japonica Juice (10,000ppm), Betaine, Glucose, Xylitol.',
+    howToUse:
+      'Apply as the final moisturizing step in your morning and evening skincare routine.',
+    ingredients:
+      'Water, Glycerin, Isononyl Isononanoate, Isododecane, Betula Platyphylla Japonica Juice (10,000ppm), Betaine, Glucose, Xylitol.',
     specifications: {
-      'Volume': '80ml',
-      'Origin': 'South Korea'
-    }
+      Volume: '80ml',
+      Origin: 'South Korea',
+    },
   },
   {
     id: 'romand-juicy-lasting-tint',
@@ -448,29 +504,140 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 11,
     rating: 4.7,
     reviewCount: 3120,
-    images: [
-      'https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.lipstick, IMG.blushBrush],
+    thumbnail: IMG.lipstick,
     isNewArrival: true,
+    isBestseller: true,
     isFeatured: true,
     inStock: true,
     stockQuantity: 50,
     skinType: ['All Skin Types'],
     skinConcern: [],
-    description: 'A 3-in-1 lip tint that coats lips with a luscious, candied tanghulu gloss. Figfig is a chic, muted MLBB fig shade that suits all Pakistani skin tones.',
+    description:
+      'A 3-in-1 lip tint that coats lips with a luscious, syrup-like gloss. #06 Figfig is a chic, muted fig MLBB shade that flatters warm and neutral undertones.',
     keyBenefits: [
-      'Glossy syrup shine that doesn’t feel sticky',
-      'Leaves a long-lasting tint even after drinking/eating',
-      'Rich in fruit extract to keep lips hydrated'
+      'Glossy syrup shine without heavy stickiness',
+      'Leaves a soft lasting stain through meals',
+      'Infused with fruit extracts to keep lips supple',
     ],
-    howToUse: 'Apply gently from inside the lips toward the outer corners. Wait 30 seconds for the glossy glaze layer to set.',
-    ingredients: 'Dimethicone, Cyclopentasiloxane, Polyglyceryl-2 Triisostearate, Titanium Dioxide, Iron Oxides, Kiwi Extract, Papaya Extract.',
+    howToUse:
+      'Apply from the center of the lips outward. Wait 30 seconds without pressing lips for the mirror glaze to set.',
+    ingredients:
+      'Dimethicone, Cyclopentasiloxane, Polyglyceryl-2 Triisostearate, Titanium Dioxide, Iron Oxides, Kiwi Extract, Papaya Extract.',
     specifications: {
-      'Shade': '#06 Figfig (Muted MLBB)',
-      'Weight': '5.5g',
-      'Origin': 'South Korea'
-    }
+      Shade: '#06 Figfig (Muted MLBB)',
+      Weight: '5.5g',
+      Origin: 'South Korea',
+    },
+  },
+  {
+    id: 'romand-velvet-blush-palette',
+    name: 'Better Than Eyes Quad (#01 Dry Mango Tulip)',
+    brand: 'Rom&nd',
+    category: 'Makeup',
+    subCategory: 'Eyes & Face',
+    size: '6.5g',
+    price: 3950,
+    originalPrice: 4600,
+    discountPercent: 14,
+    rating: 4.8,
+    reviewCount: 845,
+    images: [IMG.eyeshadow, IMG.makeupFlat],
+    thumbnail: IMG.eyeshadow,
+    isBestseller: true,
+    isNewArrival: true,
+    inStock: true,
+    stockQuantity: 22,
+    skinType: ['All Skin Types'],
+    skinConcern: [],
+    description:
+      'Ultra-fine matte and soft shimmer eyeshadow quad that blends effortlessly for everyday soft-glam or festive evening looks.',
+    keyBenefits: [
+      'Silky oil-absorbing matte pigments that resist creasing',
+      'Micro-fine pearl shimmer adds luminous depth',
+      'Travel-friendly minimalist compact',
+    ],
+    howToUse:
+      'Sweep the lightest matte across lids, deepen outer corners, and tap the shimmer shade onto the center of the lid.',
+    ingredients:
+      'Talc, Mica, Silica, Boron Nitride, Magnesium Stearate, Caprylic/Capric Triglyceride, Iron Oxides.',
+    specifications: {
+      Shade: '#01 Dry Mango Tulip',
+      Weight: '6.5g',
+      Origin: 'South Korea',
+    },
+  },
+  {
+    id: 'laneige-neo-cushion-matte',
+    name: 'Neo Cushion Matte SPF42 PA++',
+    brand: 'LANEIGE',
+    category: 'Makeup',
+    subCategory: 'Face & Cushion',
+    size: '15g',
+    price: 6850,
+    originalPrice: 7800,
+    discountPercent: 12,
+    rating: 4.8,
+    reviewCount: 1412,
+    images: [IMG.compactGlam, IMG.foundationDrop],
+    thumbnail: IMG.compactGlam,
+    isBestseller: true,
+    inStock: true,
+    stockQuantity: 18,
+    skinType: ['Oily', 'Combination', 'Normal'],
+    skinConcern: ['Sun Protection'],
+    description:
+      'A sweat-proof, transfer-resistant Korean cushion foundation offering breathable medium-to-full coverage with a soft velvety matte finish.',
+    keyBenefits: [
+      'Up to 24-hour wear resistant to heat and humidity',
+      'Blurring soft-focus matte finish without caking',
+      'Includes antimicrobial puff applicator',
+    ],
+    howToUse:
+      'Gently press the puff onto the cushion and pat evenly from the center of the face outward.',
+    ingredients:
+      'Water, Titanium Dioxide, Cyclopentasiloxane, Butylene Glycol, Niacinamide, Zinc Oxide, Iron Oxides.',
+    specifications: {
+      Shade: '23N Sand (Light-Medium Neutral)',
+      Weight: '15g',
+      Origin: 'South Korea',
+    },
+  },
+  {
+    id: 'dior-backstage-glow-blush',
+    name: 'Rosy Glow Satin Cheek Blush',
+    brand: 'Dior',
+    category: 'Makeup',
+    subCategory: 'Face & Blush',
+    size: '4.4g',
+    price: 12800,
+    originalPrice: 14500,
+    discountPercent: 12,
+    rating: 4.9,
+    reviewCount: 1290,
+    images: [IMG.makeupFlat, IMG.blushBrush],
+    thumbnail: IMG.makeupFlat,
+    isBestseller: true,
+    inStock: true,
+    stockQuantity: 11,
+    skinType: ['All Skin Types'],
+    skinConcern: [],
+    description:
+      'An iconic ultra-fine powder blush designed to deliver a natural, healthy flush that adapts effortlessly for a radiant rosy finish.',
+    keyBenefits: [
+      'Buildable weightless satin pigment',
+      'Fresh healthy-looking radiance all day',
+      'Elegant mirrored couture compact',
+    ],
+    howToUse:
+      'Sweep lightly onto the apples of the cheeks using an angled blush brush and blend upward toward temples.',
+    ingredients:
+      'Synthetic Fluorphlogopite, Mica, Dimethicone, Squalane, Silica, Tocopherol, CI 15850, CI 77891.',
+    specifications: {
+      Shade: '001 Pink',
+      Weight: '4.4g',
+      Origin: 'France',
+    },
   },
   {
     id: 'torriden-dive-in-serum',
@@ -484,27 +651,28 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 13,
     rating: 4.9,
     reviewCount: 1650,
-    images: [
-      'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.pinkGlow, IMG.serumDropper],
+    thumbnail: IMG.pinkGlow,
     isNewArrival: true,
     inStock: true,
     stockQuantity: 24,
     skinType: ['All Skin Types', 'Dehydrated', 'Oily'],
     skinConcern: ['Hydration', 'Barrier Repair'],
-    description: 'Infused with 5D-Complex Hyaluronic Acid of differing molecular sizes to quench inner skin dehydration and plump from within.',
+    description:
+      'Infused with 5D-Complex Hyaluronic Acid of differing molecular sizes to quench inner dehydration and plump skin from within.',
     keyBenefits: [
-      '5 kinds of multi-molecular hyaluronic acids',
-      'Pastel blue natural hue derived from Malachite extract',
-      'Instant absorption with no tacky residue'
+      '5 weights of multi-molecular hyaluronic acids',
+      'Natural pastel hue derived from Malachite extract',
+      'Instant absorption with zero tacky finish',
     ],
-    howToUse: 'Dispense 3-5 drops onto cleansed face and gently pat in until completely absorbed.',
-    ingredients: 'Water, Butylene Glycol, Glycerin, Dipropylene Glycol, 1,2-Hexanediol, Betaine, Hydrolyzed Hyaluronic Acid, Malachite Extract.',
+    howToUse:
+      'Dispense 3-5 drops onto cleansed, damp face and gently pat until absorbed.',
+    ingredients:
+      'Water, Butylene Glycol, Glycerin, Dipropylene Glycol, 1,2-Hexanediol, Betaine, Hydrolyzed Hyaluronic Acid, Malachite Extract.',
     specifications: {
-      'Volume': '50ml',
-      'Origin': 'South Korea'
-    }
+      Volume: '50ml',
+      Origin: 'South Korea',
+    },
   },
   {
     id: 'dr-althea-345-relief-cream',
@@ -518,27 +686,63 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 15,
     rating: 4.8,
     reviewCount: 890,
-    images: [
-      'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.skincareRoutine, IMG.creamWhite],
+    thumbnail: IMG.skincareRoutine,
     isNewArrival: true,
     inStock: true,
     stockQuantity: 19,
     skinType: ['Acne-Prone', 'Sensitive', 'Combination'],
     skinConcern: ['Acne & Breakouts', 'Barrier Repair', 'Sensitive Skin'],
-    description: 'Formulated with Resveratrol, Panthenol, and Opuntia Ficus-Indica to relieve post-blemish red marks and fortify skin defenses.',
+    description:
+      'Formulated with Resveratrol, Panthenol, and Prickly Pear extract to soothe post-blemish redness and reinforce skin barrier defenses.',
     keyBenefits: [
-      'Multi-action soothing gel-cream for post-acne marks',
-      'Calms stinging and inflammation',
-      'Non-greasy, fast absorbing texture'
+      'Multi-action calming gel-cream for blemish-prone skin',
+      'Helps relieve stinging, dryness and redness',
+      'Fast-absorbing non-greasy finish',
     ],
-    howToUse: 'Apply a dime-sized amount to areas with redness or across the full face morning and night.',
-    ingredients: 'Water, Glycerin, Niacinamide, Panthenol, Resveratrol, Centella Asiatica Extract, Opuntia Ficus-Indica Stem Extract.',
+    howToUse:
+      'Apply a pearl-sized amount across the face morning and night as your moisturizing step.',
+    ingredients:
+      'Water, Glycerin, Niacinamide, Panthenol, Resveratrol, Centella Asiatica Extract, Opuntia Ficus-Indica Stem Extract.',
     specifications: {
-      'Volume': '50ml',
-      'Origin': 'South Korea'
-    }
+      Volume: '50ml',
+      Origin: 'South Korea',
+    },
+  },
+  {
+    id: 'klairs-supple-prep-toner',
+    name: 'Supple Preparation Unscented Toner',
+    brand: 'Dear Klairs',
+    category: 'Skincare',
+    subCategory: 'Toners',
+    size: '180ml',
+    price: 4650,
+    originalPrice: 5200,
+    discountPercent: 11,
+    rating: 4.9,
+    reviewCount: 2180,
+    images: [IMG.centellaWater, IMG.skincareSet],
+    thumbnail: IMG.centellaWater,
+    isNewArrival: true,
+    inStock: true,
+    stockQuantity: 27,
+    skinType: ['Sensitive', 'All Skin Types', 'Dry'],
+    skinConcern: ['Hydration', 'Sensitive Skin', 'Barrier Repair'],
+    description:
+      'A gentle, essential-oil-free hydrating toner designed to rebalance skin pH and prep dehydrated or reactive complexions for deeper serum absorption.',
+    keyBenefits: [
+      'Fragrance-free and essential-oil-free vegan formula',
+      'Beta-glucan and Hyaluronic Acid replenish deep moisture',
+      'Calms stressed, easily irritated skin barriers',
+    ],
+    howToUse:
+      'After cleansing, apply an adequate amount directly with palms and gently pat until fully absorbed.',
+    ingredients:
+      'Water, Butylene Glycol, Dimethyl Sulfone, Betaine, Caprylic/Capric Triglyceride, Natto Gum, Sodium Hyaluronate, Centella Asiatica Extract, Panthenol.',
+    specifications: {
+      Volume: '180ml',
+      Origin: 'South Korea',
+    },
   },
   {
     id: 'olaplex-no-7-bonding-oil',
@@ -552,27 +756,63 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 11,
     rating: 4.9,
     reviewCount: 2840,
-    images: [
-      'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.hairOil, IMG.hairCare],
+    thumbnail: IMG.hairOil,
     isBestseller: true,
     inStock: true,
     stockQuantity: 20,
     skinType: [],
     skinConcern: ['Hair Fall'],
-    description: 'A highly-concentrated, weightless reparative styling oil that dramatically increases shine, softness, and color vibrancy while minimizing flyaways and protecting from heat up to 450°F/232°C.',
+    description:
+      'A highly concentrated, weightless reparative styling oil that enhances shine, softness, and color vibrancy while taming frizz and providing heat protection up to 232°C.',
     keyBenefits: [
-      'Repairs damaged bonds within hair strands',
+      'Supports broken bond repair within damaged hair strands',
       'Heat protection up to 450°F / 232°C',
-      'Instantly tames frizz and adds radiant mirror shine'
+      'Tames frizz and flyaways with mirror shine',
     ],
-    howToUse: 'Turn bottle upside down and gently tap index finger on the bottom of the bottle to dispense a metered drop. Apply to wet or dry hair before styling.',
-    ingredients: 'Dimethicone, Isohexadecane, C13-14 Isoparaffin, Coco-Caprylate, Phenyl Trimethicone, Bis-Aminopropyl Diglycol Dimaleate, Propanediol.',
+    howToUse:
+      'Turn bottle upside down and gently tap the bottom to dispense a metered drop. Smooth onto damp or dry hair before styling.',
+    ingredients:
+      'Dimethicone, Isohexadecane, C13-14 Isoparaffin, Coco-Caprylate, Phenyl Trimethicone, Bis-Aminopropyl Diglycol Dimaleate, Propanediol.',
     specifications: {
-      'Volume': '30ml',
-      'Origin': 'USA'
-    }
+      Volume: '30ml',
+      Origin: 'USA',
+    },
+  },
+  {
+    id: 'olaplex-no-3-perfector',
+    name: 'No. 3 Hair Perfector Repair Treatment',
+    brand: 'Olaplex',
+    category: 'Haircare',
+    subCategory: 'Treatments & Masks',
+    size: '100ml',
+    price: 8900,
+    originalPrice: 10200,
+    discountPercent: 13,
+    rating: 4.9,
+    reviewCount: 3410,
+    images: [IMG.hairMask, IMG.hairCare],
+    thumbnail: IMG.hairMask,
+    isBestseller: true,
+    inStock: true,
+    stockQuantity: 16,
+    skinType: [],
+    skinConcern: ['Hair Fall'],
+    description:
+      'A weekly pre-shampoo at-home treatment formulated to reduce breakage and visibly strengthen dry, heat-styled, or color-treated hair.',
+    keyBenefits: [
+      'Visibly strengthens brittle and over-processed hair',
+      'Restores softness and healthy elasticity',
+      'Safe for all hair textures and color-treated strands',
+    ],
+    howToUse:
+      'Apply generously to damp, towel-dried hair from roots to ends. Leave on for 10 minutes, then rinse, shampoo, and condition.',
+    ingredients:
+      'Water, Bis-Aminopropyl Diglycol Dimaleate, Propylene Glycol, Cetearyl Alcohol, Behentrimonium Methosulfate, Cetyl Alcohol, Panthenol, Aloe Vera Juice.',
+    specifications: {
+      Volume: '100ml',
+      Origin: 'USA',
+    },
   },
   {
     id: 'missha-time-revolution-ampoule',
@@ -586,26 +826,27 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 17,
     rating: 4.8,
     reviewCount: 1420,
-    images: [
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.luxuryCream, IMG.serumDropper],
+    thumbnail: IMG.luxuryCream,
     inStock: true,
     stockQuantity: 25,
     skinType: ['All Skin Types', 'Mature', 'Dry'],
     skinConcern: ['Anti-Aging', 'Brightening', 'Barrier Repair'],
-    description: 'Korea’s celebrated anti-aging serum powered by 77.2% Extreme Biome™ (combining 10 different fermented ingredients) to firm, plump, and deeply rejuvenate tired skin overnight.',
+    description:
+      'A celebrated anti-aging night ampoule powered by fermented Extreme Biome ingredients to firm, nourish, and revitalize tired skin overnight.',
     keyBenefits: [
-      'Extreme Biome™ fermented complex for youthful bounce',
-      'Visibly reduces fine lines and dullness',
-      'Deeply nourishing for mature and dehydrated skin'
+      'Fermented probiotic complex boosts elasticity',
+      'Visibly softens fine lines and dullness',
+      'Deep overnight nourishment for dry skin',
     ],
-    howToUse: 'Apply at night after toner. Smooth across face and neck with gentle upward pressing motions.',
-    ingredients: 'Bifida Ferment Lysate, Butylene Glycol, Glycerin, Propanediol, Betaine, Niacinamide, Pentylene Glycol, 1,2-Hexanediol.',
+    howToUse:
+      'Apply at night after toner. Smooth across face and neck with gentle upward pressing motions.',
+    ingredients:
+      'Bifida Ferment Lysate, Butylene Glycol, Glycerin, Propanediol, Betaine, Niacinamide, Pentylene Glycol, 1,2-Hexanediol.',
     specifications: {
-      'Volume': '50ml',
-      'Origin': 'South Korea'
-    }
+      Volume: '50ml',
+      Origin: 'South Korea',
+    },
   },
   {
     id: 'dalba-white-truffle-first-spray',
@@ -619,27 +860,28 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 15,
     rating: 4.9,
     reviewCount: 3820,
-    images: [
-      'https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.minimalBottle, IMG.pinkGlow],
+    thumbnail: IMG.minimalBottle,
     isBestseller: true,
     inStock: true,
     stockQuantity: 30,
     skinType: ['All Skin Types', 'Dry', 'Dull'],
     skinConcern: ['Hydration', 'Brightening', 'Anti-Aging'],
-    description: 'The world-famous yellow biphase spray serum featuring Italian White Truffle extract and Avocado oil. Shaken before use, it delivers an instant luxury glass-skin mist anytime, anywhere.',
+    description:
+      'A luxury bi-phase mist serum featuring Italian White Truffle extract and Avocado oil. Shake to activate for an instant dewy glass-skin glow anywhere.',
     keyBenefits: [
-      'Dual-layer formulation with plant oils and nutrient serum',
-      'Infused with premium Italian White Truffle',
-      'Use as toner, setting spray, or mid-day moisture booster'
+      'Dual-layer serum and nourishing botanical oils',
+      'Infused with antioxidant Italian White Truffle',
+      'Works as toner, serum, or midday glow refresher',
     ],
-    howToUse: 'Shake well 3-5 times to blend the oil and serum layers. Close eyes and mist 10-20 cm away from the face.',
-    ingredients: 'Water, Dipropylene Glycol, Neopentyl Glycol Diheptanoate, 1,2-Hexanediol, Niacinamide, Tuber Magnatum Extract (White Truffle), Persea Gratissima (Avocado) Oil, Helianthus Annuus (Sunflower) Seed Oil.',
+    howToUse:
+      'Shake 3-5 times to blend the two layers. Close eyes and mist 15-20 cm away from the face.',
+    ingredients:
+      'Water, Dipropylene Glycol, Neopentyl Glycol Diheptanoate, 1,2-Hexanediol, Niacinamide, Tuber Magnatum Extract, Avocado Oil, Sunflower Seed Oil.',
     specifications: {
-      'Volume': '100ml',
-      'Origin': 'South Korea'
-    }
+      Volume: '100ml',
+      Origin: 'South Korea',
+    },
   },
   {
     id: 'dior-sauvage-edp',
@@ -653,34 +895,104 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 13,
     rating: 4.9,
     reviewCount: 1850,
-    images: [
-      'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.perfumeDark, IMG.perfumeMinimal],
+    thumbnail: IMG.perfumeDark,
     isBestseller: true,
     inStock: true,
     stockQuantity: 12,
     skinType: [],
     skinConcern: [],
-    description: 'An intensely fresh composition, dictated by a name that has the ring of a manifesto. Raw and noble all at once with radiant Calabrian bergamot and Papua New Guinean vanilla absolute.',
+    description:
+      'An intensely fresh woody-ambery composition featuring radiant Calabrian bergamot, spicy Sichuan pepper, and smooth vanilla absolute.',
     keyBenefits: [
-      '100% Authentic imported fragrance batch verified',
-      'Top notes of Bergamot and spicy Sichuan Pepper',
-      'Long-lasting sillage over 12+ hours'
+      'Rich Eau De Parfum concentration',
+      'Crisp bergamot and warm amber trail',
+      'Long-lasting sillage throughout the day',
     ],
     howToUse: 'Spray onto pulse points: wrists, inner elbows, and base of neck.',
-    ingredients: 'Alcohol, Parfum (Fragrance), Aqua (Water), Limonene, Linalool, Ethylhexyl Methoxycinnamate, Citronellol, Coumarin.',
+    ingredients:
+      'Alcohol, Parfum (Fragrance), Aqua (Water), Limonene, Linalool, Ethylhexyl Methoxycinnamate, Citronellol, Coumarin.',
     specifications: {
-      'Concentration': 'Eau De Parfum (EDP)',
-      'Volume': '100ml',
-      'Origin': 'France'
-    }
+      Concentration: 'Eau De Parfum (EDP)',
+      Volume: '100ml',
+      Origin: 'France',
+    },
+  },
+  {
+    id: 'miss-dior-blooming-edp',
+    name: 'Blooming Bouquet Eau De Toilette',
+    brand: 'Dior',
+    category: 'Fragrance',
+    subCategory: 'Women',
+    size: '100ml',
+    price: 38500,
+    originalPrice: 44000,
+    discountPercent: 13,
+    rating: 4.9,
+    reviewCount: 1460,
+    images: [IMG.perfumeRose, IMG.perfumeGold],
+    thumbnail: IMG.perfumeRose,
+    isBestseller: true,
+    isNewArrival: true,
+    inStock: true,
+    stockQuantity: 9,
+    skinType: [],
+    skinConcern: [],
+    description:
+      'A sparkling floral signature celebrating freshly bloomed Damascus rose, tender peony, and comforting white musk in an iconic couture bottle.',
+    keyBenefits: [
+      'Delicate peony and Damascus rose heart notes',
+      'Soft white musk dry-down for daytime elegance',
+      'Timeless giftable glass flacon',
+    ],
+    howToUse: 'Lightly spritz onto pulse points and behind the ears.',
+    ingredients:
+      'Alcohol, Aqua (Water), Parfum (Fragrance), Limonene, Hydroxycitronellal, Linalool, Citronellol, Geraniol.',
+    specifications: {
+      Concentration: 'Eau De Toilette (EDT)',
+      Volume: '100ml',
+      Origin: 'France',
+    },
+  },
+  {
+    id: 'atelier-amber-vanille-edp',
+    name: 'Amber Vanille Signature Elixir',
+    brand: "d'Alba",
+    category: 'Fragrance',
+    subCategory: 'Unisex',
+    size: '50ml',
+    price: 16500,
+    originalPrice: 19000,
+    discountPercent: 13,
+    rating: 4.8,
+    reviewCount: 412,
+    images: [IMG.perfumeGold, IMG.perfumeMinimal],
+    thumbnail: IMG.perfumeGold,
+    isBestseller: true,
+    inStock: true,
+    stockQuantity: 14,
+    skinType: [],
+    skinConcern: [],
+    description:
+      'Warm roasted vanilla bean layered over golden amber, white iris, and soft cedarwood for an intimate evening signature scent.',
+    keyBenefits: [
+      'Cozy unisex amber-gourmand trail',
+      'Fine botanical oil blend for lasting wear',
+      'Minimalist luxury atomizer bottle',
+    ],
+    howToUse: 'Apply 2-3 sprays onto clean, moisturized pulse points.',
+    ingredients: 'Alcohol Denat., Parfum, Aqua, Benzyl Salicylate, Coumarin, Vanillin.',
+    specifications: {
+      Concentration: 'Eau De Parfum (EDP)',
+      Volume: '50ml',
+      Origin: 'South Korea & Italy',
+    },
   },
   {
     id: 'boj-glow-serum-propolis',
     name: 'Glow Serum: Propolis + Niacinamide',
     brand: 'Beauty of Joseon',
-    category: 'Skincare',
+    category: 'Treatments',
     subCategory: 'Serums',
     size: '30ml',
     price: 4200,
@@ -688,27 +1000,27 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 16,
     rating: 4.9,
     reviewCount: 4210,
-    images: [
-      'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.foundationDrop, IMG.serumDropper],
+    thumbnail: IMG.foundationDrop,
     isBestseller: true,
     inStock: true,
     stockQuantity: 40,
     skinType: ['All Skin Types', 'Acne-Prone', 'Dull'],
     skinConcern: ['Brightening', 'Acne & Breakouts', 'Hydration'],
-    description: 'Created specifically for inflamed, enlarged pore skin. 60% Propolis Extract and 2% Niacinamide combat redness, regulate sebum, and unveil healthy honey-dew glow.',
+    description:
+      'Created for inflamed, dull, or enlarged-pore skin. 60% Propolis Extract and 2% Niacinamide calm redness, balance oil, and unlock a honey-dew glow.',
     keyBenefits: [
-      '60% Propolis Extract naturally calms blemishes',
-      '2% Niacinamide tightens pores and brightens',
-      'Lotus corniculatus seed extract for gentle refinement'
+      '60% Propolis Extract helps calm stressed blemishes',
+      '2% Niacinamide visibly brightens and refines pores',
+      'Honey-like cushion texture sinks in without heaviness',
     ],
-    howToUse: 'Apply 2-3 drops to the face after toning and massage gently.',
-    ingredients: 'Propolis Extract, Dipropylene Glycol, Glycerin, Butylene Glycol, Water, Niacinamide, 1,2-Hexanediol, Sodium Hyaluronate.',
+    howToUse: 'Apply 2-3 drops to the face after toning and gently pat in.',
+    ingredients:
+      'Propolis Extract, Dipropylene Glycol, Glycerin, Butylene Glycol, Water, Niacinamide, 1,2-Hexanediol, Sodium Hyaluronate.',
     specifications: {
-      'Volume': '30ml',
-      'Origin': 'South Korea'
-    }
+      Volume: '30ml',
+      Origin: 'South Korea',
+    },
   },
   {
     id: 'luxury-kbeauty-routine-box',
@@ -722,29 +1034,60 @@ export const INITIAL_PRODUCTS: Product[] = [
     discountPercent: 18,
     rating: 5.0,
     reviewCount: 320,
-    images: [
-      'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=800&auto=format&fit=crop'
-    ],
-    thumbnail: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop',
+    images: [IMG.giftBox, IMG.trioSpa],
+    thumbnail: IMG.giftBox,
     isFeatured: true,
     inStock: true,
     stockQuantity: 15,
     skinType: ['All Skin Types'],
     skinConcern: ['Hydration', 'Brightening', 'Barrier Repair'],
-    description: 'An exclusive luxury gift box containing our 4 best-selling Korean skincare products: Anua Heartleaf Toner (250ml), COSRX Snail Essence (100ml), Beauty of Joseon Glow Serum (30ml), and BOJ Relief Sun SPF50+ (50ml), presented in a premium embossed keepsake gift box.',
+    description:
+      'An exclusive curated gift box combining four K-Beauty favourites: Anua Heartleaf Toner (250ml), COSRX Snail Essence (100ml), Beauty of Joseon Glow Serum (30ml), and BOJ Relief Sun SPF50+ (50ml) in a keepsake ribbon box.',
     keyBenefits: [
       'Complete 4-step glass skin routine in full sizes',
-      'Saves 18% compared to buying items individually',
-      'Packaged in an elegant luxury ribbon box with satin liner'
+      'Saves 18% compared to purchasing items individually',
+      'Presented in a luxury keepsake ribbon gift box',
     ],
-    howToUse: 'Follow steps 1-4: Cleanse -> Toner -> Essence -> Serum -> Sunscreen (AM).',
+    howToUse: 'Follow steps 1-4: Cleanse → Toner → Essence → Serum → Sunscreen (AM).',
     ingredients: 'See individual product listings for full ingredient breakdowns.',
     specifications: {
-      'Contents': '4 Full Size Products',
-      'Packaging': 'Collector’s Luxury Ribbon Gift Box'
-    }
-  }
+      Contents: '4 Full Size Products',
+      Packaging: 'Collector Luxury Ribbon Gift Box',
+    },
+  },
+  {
+    id: 'hydration-barrier-trio-set',
+    name: 'Hydration & Barrier Repair Trio Set',
+    brand: 'CosmeticsOnline.pk',
+    category: 'Gift Sets',
+    subCategory: 'Routine Bundles',
+    size: '3 Full Size Products',
+    price: 13900,
+    originalPrice: 17500,
+    discountPercent: 21,
+    rating: 4.9,
+    reviewCount: 194,
+    images: [IMG.trioSpa, IMG.skincareSet],
+    thumbnail: IMG.trioSpa,
+    isFeatured: true,
+    inStock: true,
+    stockQuantity: 12,
+    skinType: ['Dry', 'Sensitive', 'Combination'],
+    skinConcern: ['Hydration', 'Barrier Repair', 'Sensitive Skin'],
+    description:
+      'A gentle barrier-first skincare bundle curated for dehydrated and reactive skin: Dear Klairs Unscented Toner, Torriden Dive-In Serum, and Dr. Althea 345 Relief Cream.',
+    keyBenefits: [
+      'Layered multi-weight hydration with calming actives',
+      'Save 21% over individual retail prices',
+      'Ideal starter routine or thoughtful gift',
+    ],
+    howToUse: 'Apply Toner, then Serum on damp skin, and seal with Relief Cream AM & PM.',
+    ingredients: 'See individual product listings for complete INCI lists.',
+    specifications: {
+      Contents: '3 Full Size Products',
+      Packaging: 'Signature Ivory Gift Sleeve',
+    },
+  },
 ];
 
 export const INITIAL_BLOG_POSTS: BlogPost[] = [
@@ -752,71 +1095,68 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     id: 'post-1',
     title: 'Skincare 101: Build a Routine That Works for Your Skin',
     slug: 'skincare-101-build-routine',
-    excerpt: 'Understanding your true skin barrier type, active ingredient synergies, and how to create a simple yet transformative AM/PM routine.',
-    content: `
-      Achieving healthy, radiant skin doesn't require an overwhelming 10-step shelf of mystery bottles. In fact, over-exfoliation and incompatible layering are the leading causes of sensitized skin barriers in Pakistan.
-      
-      ### Step 1: Gentle Cleansing
-      Never strip your skin of its protective acid mantle with harsh sulfate bars. A low-pH gel cleanser preserves essential ceramides and lipids.
-      
-      ### Step 2: Hydration & Barrier Support
-      Hydrators like Centella Asiatica, Snail Mucin, and Hyaluronic Acid attract moisture into the deep stratum corneum, creating resilience against environmental pollution and heat.
-      
-      ### Step 3: Targeted Actives
-      Apply Niacinamide or Vitamin C in the morning for environmental defense and brightening. Reserve retinoids or AHAs for evening renewal.
-      
-      ### Step 4: Broad Spectrum Sun Protection
-      The single most effective anti-aging step you can take. Modern Korean chemical sunscreens feel like weightless moisturizers with zero white cast.
-    `,
-    imageUrl: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop',
+    excerpt:
+      'Understanding your true skin barrier type, active ingredient synergies, and how to create a simple yet transformative AM/PM routine.',
+    content: `Achieving healthy, radiant skin doesn't require an overwhelming 10-step shelf of mystery bottles. In fact, over-exfoliation and incompatible layering are the leading causes of sensitized skin barriers in Pakistan.
+
+### Step 1: Gentle Cleansing
+Never strip your skin of its protective acid mantle with harsh sulfate bars. A low-pH gel cleanser preserves essential ceramides and lipids.
+
+### Step 2: Hydration & Barrier Support
+Hydrators like Centella Asiatica, Snail Mucin, and Hyaluronic Acid attract moisture into the upper layers of skin, building resilience against environmental pollution and heat.
+
+### Step 3: Targeted Actives
+Apply Niacinamide or Vitamin C in the morning for antioxidant defense and brightening. Reserve retinoids or gentle exfoliating acids for evening renewal.
+
+### Step 4: Broad Spectrum Sun Protection
+The single most effective anti-aging step you can take. Modern Korean chemical sunscreens feel like weightless moisturizers with zero white cast.`,
+    imageUrl: IMG.skincareSet,
     readTime: '4 min read',
     date: '12 Nov 2026',
-    author: 'Aiman Farooq (CosmeticsOnline Beauty Editor)',
-    category: 'Skincare Advice'
+    author: 'Aiman Farooq (Editorial Team)',
+    category: 'Skincare Advice',
   },
   {
     id: 'post-2',
     title: 'Healthy Hair Habits for Stronger, Shinier Hair',
     slug: 'healthy-hair-habits',
-    excerpt: 'How to combat hard water damage, humidity frizz, and split ends using bond repair oils and scalp massage techniques.',
-    content: `
-      Hair health starts at the follicle and is heavily affected by hard municipal tap water and extreme seasonal changes across Pakistani cities.
-      
-      ### 1. Hard Water Protection
-      Chlorine and heavy metals precipitate onto hair strands, making them brittle and dry. Use a clarifying shampoo once a fortnight followed by an intensive protein or bonding mask.
-      
-      ### 2. The Power of Bond Building
-      Unlike traditional silicone serums that coat the hair superficially, patented bond-building treatments like Olaplex actively re-link broken disulfide bonds damaged by chemical bleaching and heat styling.
-      
-      ### 3. Scalp Care is Skincare
-      Gently stimulate circulation with rosemary-infused scalp oil treatments 1 hour before showering. Healthy hair roots produce thicker, more resilient growth.
-    `,
-    imageUrl: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=800&auto=format&fit=crop',
+    excerpt:
+      'How to combat hard water damage, humidity frizz, and split ends using bond repair oils and scalp massage techniques.',
+    content: `Hair health starts at the follicle and is heavily affected by hard municipal tap water and extreme seasonal changes across Pakistani cities.
+
+### 1. Hard Water Protection
+Minerals and chlorine can build up on hair strands, leaving them brittle and dull. Use a clarifying shampoo once a fortnight followed by an intensive protein or bonding mask.
+
+### 2. The Power of Bond Building
+Unlike traditional silicone serums that only coat the hair superficially, bond-building treatments like Olaplex help support disulfide bonds stressed by coloring and heat styling.
+
+### 3. Scalp Care is Skincare
+Gently stimulate circulation with lightweight scalp oil treatments 1 hour before showering. Balanced hair roots promote healthier, fuller-looking growth.`,
+    imageUrl: IMG.hairCare,
     readTime: '5 min read',
     date: '08 Nov 2026',
-    author: 'Sana Qureshi (Trichology Contributor)',
-    category: 'Haircare'
+    author: 'Sana Qureshi (Haircare Contributor)',
+    category: 'Haircare',
   },
   {
     id: 'post-3',
     title: 'Lip Trends to Try This Season',
     slug: 'lip-trends-to-try',
-    excerpt: 'From high-shine glazed syrup tints to blurred velvety blushes: here are the most requested lip finishes for Pakistani weddings and casual outings.',
-    content: `
-      Heavy, dehydrating liquid lipsticks have taken a backseat. 2026 is all about plush, juicy dimensions, effortless watercolor stains, and deeply nourished lips.
-      
-      ### The Glazed Tanghulu Finish
-      Originating from Seoul's street fashion districts, this look pairs a muted nude-mauve stain with a high-refraction mirror glaze that makes lips look instantly pillowy.
-      
-      ### Overnight Mask Prepping
-      The secret to seamless application is waking up with smooth lips. Generously coat your lips with antioxidant berry sleeping masks every evening before rest.
-    `,
-    imageUrl: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=800&auto=format&fit=crop',
+    excerpt:
+      'From high-shine glazed syrup tints to blurred velvety blushes: here are the most requested lip finishes for weddings and everyday wear.',
+    content: `Heavy, dehydrating liquid lipsticks have taken a backseat. This season is all about plush dimensions, effortless watercolor stains, and deeply nourished lips.
+
+### The Glazed Syrup Finish
+Originating from Seoul's beauty scene, this look pairs a muted nude-mauve stain with a high-refraction mirror glaze that makes lips look instantly fuller.
+
+### Overnight Mask Prepping
+The secret to seamless lip color application is smooth prep. Generously coat your lips with a nourishing berry sleeping mask every evening before rest.`,
+    imageUrl: IMG.lipstick,
     readTime: '3 min read',
     date: '01 Nov 2026',
     author: 'CosmeticsOnline Beauty Team',
-    category: 'Makeup & Trends'
-  }
+    category: 'Makeup & Trends',
+  },
 ];
 
 export const INITIAL_COUPONS: Coupon[] = [
@@ -824,20 +1164,20 @@ export const INITIAL_COUPONS: Coupon[] = [
     code: 'BEAUTY10',
     discountPercent: 10,
     minSpend: 3000,
-    description: 'Get 10% off your entire order (Min spend Rs. 3,000)'
+    description: 'Get 10% off your order (Min spend Rs. 3,000)',
   },
   {
     code: 'GLOW20',
     discountPercent: 20,
     minSpend: 10000,
-    description: 'Enjoy 20% off luxury skincare routines on orders over Rs. 10,000'
+    description: 'Enjoy 20% off routine orders over Rs. 10,000',
   },
   {
     code: 'FIRSTORDER',
     discountPercent: 15,
     minSpend: 4000,
-    description: 'Welcome discount: 15% off your very first order'
-  }
+    description: 'Welcome offer: 15% off orders over Rs. 4,000',
+  },
 ];
 
 export const INITIAL_ORDERS: Order[] = [
@@ -853,20 +1193,20 @@ export const INITIAL_ORDERS: Order[] = [
         productId: 'cosrx-snail-96',
         productName: 'Advanced Snail 96 Mucin Power Essence',
         brand: 'COSRX',
-        image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800&auto=format&fit=crop',
+        image: IMG.creamWhite,
         price: 5520,
         quantity: 1,
-        size: '100ml'
+        size: '100ml',
       },
       {
         productId: 'laneige-lip-sleeping-mask',
         productName: 'Lip Sleeping Mask (Berry)',
         brand: 'LANEIGE',
-        image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=800&auto=format&fit=crop',
+        image: IMG.lipMask,
         price: 4675,
         quantity: 1,
-        size: '20g'
-      }
+        size: '20g',
+      },
     ],
     subtotal: 10195,
     discount: 1019,
@@ -880,12 +1220,12 @@ export const INITIAL_ORDERS: Order[] = [
       city: 'Lahore',
       province: 'Punjab',
       postalCode: '54000',
-      isDefault: true
+      isDefault: true,
     },
     customerEmail: 'fatima.tariq@gmail.com',
     customerNotes: 'Please deliver between 2 PM and 6 PM',
     trackingNumber: 'TCS-89301824',
-    courier: 'TCS Express Pakistan'
+    courier: 'TCS Express Pakistan',
   },
   {
     id: 'ord-100',
@@ -899,11 +1239,11 @@ export const INITIAL_ORDERS: Order[] = [
         productId: 'boj-relief-sun-rice-probiotics',
         productName: 'Relief Sun: Rice + Probiotics SPF50+ PA++++',
         brand: 'Beauty of Joseon',
-        image: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop',
+        image: IMG.facialCare,
         price: 4800,
         quantity: 2,
-        size: '50ml'
-      }
+        size: '50ml',
+      },
     ],
     subtotal: 9600,
     discount: 0,
@@ -917,10 +1257,10 @@ export const INITIAL_ORDERS: Order[] = [
       city: 'Karachi',
       province: 'Sindh',
       postalCode: '75600',
-      isDefault: true
+      isDefault: true,
     },
     customerEmail: 'hamza.siddiqui@yahoo.com',
     trackingNumber: 'LEO-44912093',
-    courier: 'Leopard Courier'
-  }
+    courier: 'Leopard Courier',
+  },
 ];

@@ -2,8 +2,12 @@ import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, Sparkles, ArrowRight } from 'lucide-react';
 import { useStoreData } from '../context/StoreDataContext';
+import { pluralize, handleImageError } from '../utils/format';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const BrandsPage: React.FC = () => {
+  useDocumentTitle('Brands Directory A–Z');
+
   const { brands } = useStoreData();
   const [search, setSearch] = useState('');
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
@@ -22,7 +26,6 @@ export const BrandsPage: React.FC = () => {
     });
   }, [brands, search, selectedLetter]);
 
-  // Group brands alphabetically
   const groupedBrands = useMemo(() => {
     const groups: Record<string, typeof brands> = {};
     filteredBrands.forEach((b) => {
@@ -42,7 +45,6 @@ export const BrandsPage: React.FC = () => {
 
   return (
     <div className="w-full bg-[#F9F7F4] min-h-screen pb-20">
-      {/* Breadcrumbs */}
       <div className="border-b border-[#E8D6C9]/80 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 text-xs text-gray-500 flex items-center gap-2">
           <Link to="/" className="hover:text-black">Home</Link>
@@ -51,20 +53,18 @@ export const BrandsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Hero Banner */}
       <div className="bg-[#FAF7F5] border-b border-[#E8D6C9] py-10 sm:py-14 text-center">
         <div className="max-w-3xl mx-auto px-4 space-y-3">
           <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#7A4E5A] flex items-center justify-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" /> 100% Authentic Distributor Directory
+            <Sparkles className="w-3.5 h-3.5" /> Curated Brand Directory
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold text-black uppercase leading-tight">
             Brands Directory
           </h1>
           <p className="text-xs sm:text-sm text-gray-600 max-w-xl mx-auto font-sans leading-relaxed">
-            Discover world-renowned Korean skincare labs, French couture fragrance houses, and cult clinical beauty brands with verified authenticity codes.
+            Explore Korean skincare houses, clinical treatments, luxury fragrances, and everyday beauty icons.
           </p>
 
-          {/* Search Bar */}
           <div className="max-w-md mx-auto pt-3">
             <div className="relative">
               <Search className="w-4 h-4 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2" />
@@ -73,6 +73,7 @@ export const BrandsPage: React.FC = () => {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search brands by name or country..."
+                aria-label="Search brands"
                 className="w-full pl-11 pr-4 py-3 rounded-full bg-white border border-[#E8D6C9] text-xs text-black placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black shadow-xs"
               />
             </div>
@@ -81,25 +82,27 @@ export const BrandsPage: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        {/* Featured Brands Grid */}
+        {/* Featured Brands */}
         <section className="mb-14">
           <div className="flex items-center justify-between mb-6">
             <h2 className="font-serif text-2xl font-bold text-black">Featured Brands</h2>
-            <span className="text-xs text-gray-400">Curated global icons</span>
+            <span className="text-xs text-gray-400">Curated global houses</span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
             {featuredBrands.map((b) => (
               <Link
                 key={b.id}
                 to={`/brand/${b.slug}`}
-                className="group bg-white rounded-2xl p-5 border border-[#E8D6C9] hover:border-[#7A4E5A] hover:shadow-luxury-hover transition-all flex flex-col justify-between"
+                className="group bg-white rounded-2xl p-4 sm:p-5 border border-[#E8D6C9] hover:border-[#7A4E5A] hover:shadow-luxury-hover transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="w-full h-28 rounded-xl bg-[#FAF7F5] overflow-hidden mb-3">
                     <img
                       src={b.bannerUrl}
                       alt={b.name}
+                      loading="lazy"
+                      onError={handleImageError}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
@@ -115,7 +118,9 @@ export const BrandsPage: React.FC = () => {
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-                  <span className="text-gray-400 font-medium">{b.productCount} Products</span>
+                  <span className="text-gray-400 font-medium">
+                    {pluralize(b.productCount, 'Product')}
+                  </span>
                   <span className="font-bold text-black group-hover:translate-x-1 transition-transform flex items-center gap-1">
                     Shop <ArrowRight className="w-3 h-3" />
                   </span>
@@ -125,12 +130,12 @@ export const BrandsPage: React.FC = () => {
           </div>
         </section>
 
-        {/* Alphabet Navigation A–Z */}
-        <div className="bg-white rounded-2xl border border-[#E8D6C9] p-4 mb-8 shadow-xs">
+        {/* Alphabet Filter */}
+        <div className="bg-white rounded-2xl border border-[#E8D6C9] p-3.5 mb-8 shadow-xs">
           <div className="flex items-center gap-1 overflow-x-auto no-scrollbar justify-between">
             <button
               onClick={() => setSelectedLetter(null)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors flex-shrink-0 ${
                 selectedLetter === null ? 'bg-black text-white' : 'text-gray-600 hover:text-black'
               }`}
             >
@@ -140,7 +145,7 @@ export const BrandsPage: React.FC = () => {
               <button
                 key={letter}
                 onClick={() => setSelectedLetter(letter)}
-                className={`w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center transition-colors ${
+                className={`w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center transition-colors flex-shrink-0 ${
                   selectedLetter === letter ? 'bg-black text-white' : 'text-gray-600 hover:text-black'
                 }`}
               >
@@ -150,8 +155,8 @@ export const BrandsPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Grouped Alphabetical Listings */}
-        <div className="space-y-8">
+        {/* Grouped A–Z Listings */}
+        <div className="space-y-6">
           {Object.keys(groupedBrands).length === 0 ? (
             <div className="text-center py-12 bg-white rounded-2xl border border-[#E8D6C9]">
               <p className="text-sm text-gray-500">No brands found matching your search.</p>
@@ -173,10 +178,12 @@ export const BrandsPage: React.FC = () => {
                         <h4 className="text-xs font-bold text-black group-hover:text-[#7A4E5A] transition-colors">
                           {brand.name}
                         </h4>
-                        <p className="text-[10px] text-gray-400 uppercase tracking-wider">{brand.origin}</p>
+                        <p className="text-[10px] text-gray-400 uppercase tracking-wider">
+                          {brand.origin}
+                        </p>
                       </div>
-                      <span className="text-[10px] text-gray-400 mt-2 font-medium">
-                        {brand.productCount} authentic items →
+                      <span className="text-[10px] text-gray-500 mt-2 font-medium">
+                        {pluralize(brand.productCount, 'item')} →
                       </span>
                     </Link>
                   ))}

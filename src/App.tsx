@@ -8,7 +8,6 @@ import { Header } from './components/common/Header';
 import { Footer } from './components/common/Footer';
 import { CartDrawer } from './components/cart/CartDrawer';
 
-// Pages
 import { HomePage } from './pages/HomePage';
 import { CollectionPage } from './pages/CollectionPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
@@ -28,8 +27,8 @@ import { ShippingReturnsPage } from './pages/ShippingReturnsPage';
 import { PrivacyTermsPage } from './pages/PrivacyTermsPage';
 import { AuthenticityPage } from './pages/AuthenticityPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
-// Scroll to top helper
 const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -38,13 +37,25 @@ const ScrollToTop = () => {
   return null;
 };
 
-// Layout with header, footer, drawer
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { pathname } = useLocation();
+  const isCheckout = pathname === '/checkout';
+  const isHome = pathname === '/';
+
+  // Minimal distraction-free layout for Checkout (no duplicate header!)
+  if (isCheckout) {
+    return (
+      <div className="flex flex-col min-h-screen bg-[#F9F7F4] text-[#000000]">
+        <main className="flex-1">{children}</main>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col min-h-screen bg-[#F9F7F4] text-[#000000]">
       <Header />
       <main className="flex-1">{children}</main>
-      <Footer />
+      <Footer hideTrustBar={isHome} />
       <CartDrawer />
     </div>
   );
@@ -82,7 +93,7 @@ export const App: React.FC = () => {
                   <Route path="/terms" element={<PrivacyTermsPage />} />
                   <Route path="/authenticity" element={<AuthenticityPage />} />
                   <Route path="/admin" element={<AdminDashboardPage />} />
-                  <Route path="*" element={<HomePage />} />
+                  <Route path="*" element={<NotFoundPage />} />
                 </Routes>
               </Layout>
             </BrowserRouter>

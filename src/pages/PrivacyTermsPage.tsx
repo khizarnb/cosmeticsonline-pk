@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Lock } from 'lucide-react';
+import { Lock } from 'lucide-react';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const PrivacyTermsPage: React.FC = () => {
+  useDocumentTitle('Privacy Policy & Terms', 'Read the CosmeticsOnline.pk privacy commitment, payment security notes, pricing, and order terms.');
   return (
     <div className="w-full bg-[#F9F7F4] min-h-screen pb-20">
       <div className="border-b border-[#E8D6C9]/80 bg-white">

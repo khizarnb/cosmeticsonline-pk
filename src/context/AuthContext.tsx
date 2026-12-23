@@ -5,8 +5,8 @@ interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   isAdmin: boolean;
-  login: (email: string, password?: string) => Promise<boolean>;
-  register: (fullName: string, email: string, phone: string) => Promise<boolean>;
+  login: (email: string, password?: string) => Promise<{ success: boolean; error?: string }>;
+  register: (fullName: string, email: string, phone: string) => Promise<{ success: boolean }>;
   logout: () => void;
   updateProfile: (data: Partial<User>) => void;
   addAddress: (address: Omit<Address, 'id'>) => void;
@@ -16,9 +16,9 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const USER_STORAGE_KEY = 'cosmetics_online_user_v1';
+const USER_STORAGE_KEY = 'cosmetics_online_user_v2';
 
-const DEMO_USER: User = {
+export const DEMO_CUSTOMER: User = {
   id: 'usr-demo-1',
   fullName: 'Fatima Tariq',
   email: 'fatima.tariq@gmail.com',
@@ -45,17 +45,27 @@ const DEMO_USER: User = {
       province: 'Punjab',
       postalCode: '54660',
       isDefault: false,
-    }
+    },
   ],
 };
 
+export const DEMO_ADMIN: User = {
+  id: 'usr-admin',
+  fullName: 'Store Administrator',
+  email: 'admin@cosmeticsonline.pk',
+  phone: '+92 300 0000000',
+  role: 'admin',
+  addresses: [],
+};
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  // Default to null (guest) so new visitors see clean Sign In & empty Checkout forms
   const [user, setUser] = useState<User | null>(() => {
     try {
       const saved = localStorage.getItem(USER_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : DEMO_USER;
+      return saved ? JSON.parse(saved) : null;
     } catch {
-      return DEMO_USER;
+      return null;
     }
   });
 
@@ -67,48 +77,55 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         localStorage.removeItem(USER_STORAGE_KEY);
       }
     } catch (e) {
-      console.error('Failed to save user:', e);
+      console.warn('Failed to save user:', e);
     }
   }, [user]);
 
-  const login = async (email: string, password?: string): Promise<boolean> => {
-    // Admin demo quick login
-    if (email.toLowerCase().includes('admin')) {
-      const adminUser: User = {
-        id: 'usr-admin',
-        fullName: 'Store Administrator',
-        email: 'admin@cosmeticsonline.pk',
-        phone: '+92 300 0000000',
-        role: 'admin',
-        addresses: [],
-      };
-      setUser(adminUser);
-      return true;
+  const login = async (
+    email: string,
+    _password?: string
+  ): Promise<{ success: boolean; error?: string }> => {
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail || !cleanEmail.includes('@')) {
+      return { success: false, error: 'Please enter a valid email address.' };
     }
 
-    const newUser: User = {
-      id: 'usr-' + Date.now(),
-      fullName: email.split('@')[0].replace(/[._]/g, ' ').toUpperCase(),
-      email: email,
-      phone: '+92 300 1234567',
-      role: 'customer',
-      addresses: DEMO_USER.addresses,
-    };
-    setUser(newUser);
-    return true;
-  };
+    if (cleanEmail === DEMO_ADMIN.email) {
+      setUser(DEMO_ADMIN);
+      return { success: true };
+    }
 
-  const register = async (fullName: string, email: string, phone: string): Promise<boolean> => {
-    const newUser: User = {
+    if (cleanEmail === DEMO_CUSTOMER.email) {
+      setUser(DEMO_CUSTOMER);
+      return { success: true };
+    }
+
+    const derivedName = cleanEmail
+      .split('@')[0]
+      .replace(/[._-]+/g, ' ')
+      .replace(/\b\w/g, (l) => l.toUpperCase());
+
+    setUser({
       id: 'usr-' + Date.now(),
-      fullName,
-      email,
-      phone,
+      fullName: derivedName,
+      email: cleanEmail,
+      phone: '',
       role: 'customer',
       addresses: [],
-    };
-    setUser(newUser);
-    return true;
+    });
+    return { success: true };
+  };
+
+  const register = async (fullName: string, email: string, phone: string) => {
+    setUser({
+      id: 'usr-' + Date.now(),
+      fullName: fullName.trim(),
+      email: email.trim().toLowerCase(),
+      phone: phone.trim(),
+      role: 'customer',
+      addresses: [],
+    });
+    return { success: true };
   };
 
   const logout = () => {

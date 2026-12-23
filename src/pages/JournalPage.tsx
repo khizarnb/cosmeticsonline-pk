@@ -1,9 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, ArrowRight, Clock, Calendar, User } from 'lucide-react';
+import { Sparkles, ArrowRight, Clock } from 'lucide-react';
 import { INITIAL_BLOG_POSTS } from '../data/mockData';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { handleImageError } from '../utils/format';
 
 export const JournalPage: React.FC = () => {
+  useDocumentTitle('The Beauty Journal', 'Read skincare routines, haircare guides, and seasonal beauty editorials from CosmeticsOnline.pk.');
   return (
     <div className="w-full bg-[#F9F7F4] min-h-screen pb-20">
       {/* Breadcrumb */}
@@ -43,6 +46,7 @@ export const JournalPage: React.FC = () => {
                   <img
                     src={post.imageUrl}
                     alt={post.title}
+                    onError={handleImageError}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>

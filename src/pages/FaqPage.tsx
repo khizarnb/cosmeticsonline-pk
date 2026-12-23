@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown, HelpCircle, Sparkles } from 'lucide-react';
+import { ChevronDown, HelpCircle } from 'lucide-react';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 interface FaqItem {
   question: string;
@@ -48,6 +49,7 @@ const FAQS: FaqItem[] = [
 ];
 
 export const FaqPage: React.FC = () => {
+  useDocumentTitle('FAQs', 'Frequently asked questions about CosmeticsOnline.pk shipping, Cash on Delivery, authenticity, and 7-day returns.');
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (idx: number) => {

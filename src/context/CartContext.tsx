@@ -1,10 +1,10 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { Product, CartItem, Coupon } from '../types';
-import { INITIAL_COUPONS } from '../data/mockData';
+import { useStoreData } from './StoreDataContext';
 
 interface CartContextType {
   cart: CartItem[];
-  addToCart: (product: Product, quantity?: number, variant?: string) => void;
+  addToCart: (product: Product, quantity?: number, variant?: string, openDrawer?: boolean) => void;
   removeFromCart: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
@@ -14,6 +14,8 @@ interface CartContextType {
   appliedCoupon: Coupon | null;
   applyCoupon: (code: string) => { success: boolean; message: string };
   removeCoupon: () => void;
+  orderNotes: string;
+  setOrderNotes: (notes: string) => void;
   subtotal: number;
   discountAmount: number;
   shippingFee: number;
@@ -24,11 +26,15 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-const CART_STORAGE_KEY = 'cosmetics_online_cart_v1';
+const CART_STORAGE_KEY = 'cosmetics_online_cart_v2';
+const COUPON_STORAGE_KEY = 'cosmetics_online_coupon_v2';
+const NOTES_STORAGE_KEY = 'cosmetics_online_notes_v2';
 const FREE_SHIPPING_THRESHOLD = 5000;
 const STANDARD_SHIPPING_FEE = 250;
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { coupons, products } = useStoreData();
+
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
@@ -38,30 +44,100 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   });
 
+  const [appliedCouponCode, setAppliedCouponCode] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(COUPON_STORAGE_KEY) || null;
+    } catch {
+      return null;
+    }
+  });
+
+  const [orderNotes, setOrderNotes] = useState<string>(() => {
+    try {
+      return localStorage.getItem(NOTES_STORAGE_KEY) || '';
+    } catch {
+      return '';
+    }
+  });
+
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
+
+  // Sync cart items with latest catalog info (prices, stock, thumbnails)
+  const syncedCart = useMemo(() => {
+    return cart
+      .map((item) => {
+        const live = products.find((p) => p.id === item.product.id);
+        if (!live) return null;
+        return {
+          ...item,
+          product: live,
+          quantity: live.stockQuantity > 0 ? Math.min(item.quantity, live.stockQuantity) : item.quantity,
+        };
+      })
+      .filter((x): x is CartItem => x !== null);
+  }, [cart, products]);
 
   useEffect(() => {
     try {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
     } catch (e) {
-      console.error('Failed to save cart:', e);
+      console.warn('Failed to save cart:', e);
     }
   }, [cart]);
 
-  const addToCart = (product: Product, quantity: number = 1, variant?: string) => {
+  useEffect(() => {
+    try {
+      if (appliedCouponCode) {
+        localStorage.setItem(COUPON_STORAGE_KEY, appliedCouponCode);
+      } else {
+        localStorage.removeItem(COUPON_STORAGE_KEY);
+      }
+    } catch (e) {
+      console.warn('Failed to save coupon:', e);
+    }
+  }, [appliedCouponCode]);
+
+  useEffect(() => {
+    try {
+      if (orderNotes) {
+        localStorage.setItem(NOTES_STORAGE_KEY, orderNotes);
+      } else {
+        localStorage.removeItem(NOTES_STORAGE_KEY);
+      }
+    } catch (e) {
+      console.warn('Failed to save order notes:', e);
+    }
+  }, [orderNotes]);
+
+  const addToCart = (
+    product: Product,
+    quantity: number = 1,
+    variant?: string,
+    openDrawer: boolean = true
+  ) => {
+    if (!product.inStock || product.stockQuantity <= 0) return;
+
     setCart((prevCart) => {
       const existingIndex = prevCart.findIndex((item) => item.product.id === product.id);
       if (existingIndex > -1) {
-        const updated = [...prevCart];
-        updated[existingIndex].quantity += quantity;
-        if (variant) updated[existingIndex].selectedVariant = variant;
-        return updated;
-      } else {
-        return [...prevCart, { product, quantity, selectedVariant: variant }];
+        return prevCart.map((item, idx) => {
+          if (idx !== existingIndex) return item;
+          const nextQty = Math.min(product.stockQuantity, item.quantity + quantity);
+          return {
+            ...item,
+            product,
+            quantity: nextQty,
+            selectedVariant: variant ?? item.selectedVariant,
+          };
+        });
       }
+      const clampedQty = Math.min(product.stockQuantity, Math.max(1, quantity));
+      return [...prevCart, { product, quantity: clampedQty, selectedVariant: variant }];
     });
-    setIsCartOpen(true);
+
+    if (openDrawer) {
+      setIsCartOpen(true);
+    }
   };
 
   const removeFromCart = (productId: string) => {
@@ -74,57 +150,85 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return;
     }
     setCart((prev) =>
-      prev.map((item) =>
-        item.product.id === productId ? { ...item, quantity } : item
-      )
+      prev.map((item) => {
+        if (item.product.id !== productId) return item;
+        const live = products.find((p) => p.id === productId) || item.product;
+        const maxQty = Math.max(1, live.stockQuantity || item.quantity);
+        return { ...item, quantity: Math.min(quantity, maxQty) };
+      })
     );
   };
 
   const clearCart = () => {
     setCart([]);
-    setAppliedCoupon(null);
+    setAppliedCouponCode(null);
+    setOrderNotes('');
   };
 
   const openCart = () => setIsCartOpen(true);
   const closeCart = () => setIsCartOpen(false);
 
-  const subtotal = cart.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
+  const subtotal = syncedCart.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
+
+  // Revalidate applied coupon against LIVE coupons list and subtotal
+  const appliedCoupon = useMemo(() => {
+    if (!appliedCouponCode) return null;
+    const found = coupons.find((c) => c.code === appliedCouponCode);
+    if (!found || subtotal < found.minSpend) return null;
+    return found;
+  }, [appliedCouponCode, coupons, subtotal]);
+
+  // Clear stored coupon code if it is no longer valid (deleted or cart emptied)
+  useEffect(() => {
+    if (appliedCouponCode && syncedCart.length === 0) {
+      setAppliedCouponCode(null);
+    }
+  }, [appliedCouponCode, syncedCart.length]);
 
   const applyCoupon = (code: string): { success: boolean; message: string } => {
     const cleanCode = code.trim().toUpperCase();
-    const found = INITIAL_COUPONS.find((c) => c.code === cleanCode);
+    const found = coupons.find((c) => c.code === cleanCode);
 
     if (!found) {
-      return { success: false, message: 'Invalid promo code. Try "BEAUTY10" or "GLOW20"' };
+      const sample = coupons[0]?.code;
+      return {
+        success: false,
+        message: sample
+          ? `Invalid promo code. Try "${sample}".`
+          : 'Invalid promo code.',
+      };
     }
 
     if (subtotal < found.minSpend) {
       return {
         success: false,
-        message: `This coupon requires a minimum spend of Rs. ${found.minSpend.toLocaleString()}`
+        message: `Requires a minimum spend of Rs. ${found.minSpend.toLocaleString('en-PK')}.`,
       };
     }
 
-    setAppliedCoupon(found);
+    setAppliedCouponCode(found.code);
     return {
       success: true,
-      message: `Coupon "${found.code}" applied! ${found.discountPercent}% OFF saved.`
+      message: `Coupon "${found.code}" applied (${found.discountPercent}% OFF).`,
     };
   };
 
   const removeCoupon = () => {
-    setAppliedCoupon(null);
+    setAppliedCouponCode(null);
   };
 
-  const discountAmount = appliedCoupon ? Math.round((subtotal * appliedCoupon.discountPercent) / 100) : 0;
-  const shippingFee = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : STANDARD_SHIPPING_FEE;
+  const discountAmount = appliedCoupon
+    ? Math.round((subtotal * appliedCoupon.discountPercent) / 100)
+    : 0;
+  const shippingFee =
+    subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : STANDARD_SHIPPING_FEE;
   const total = Math.max(0, subtotal - discountAmount + shippingFee);
-  const totalItemCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+  const totalItemCount = syncedCart.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
     <CartContext.Provider
       value={{
-        cart,
+        cart: syncedCart,
         addToCart,
         removeFromCart,
         updateQuantity,
@@ -135,6 +239,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         appliedCoupon,
         applyCoupon,
         removeCoupon,
+        orderNotes,
+        setOrderNotes,
         subtotal,
         discountAmount,
         shippingFee,

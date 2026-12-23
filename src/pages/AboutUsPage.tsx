@@ -1,9 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Sparkles, Heart, Award, ArrowRight } from 'lucide-react';
+import { ShieldCheck, Sparkles, Award } from 'lucide-react';
 import { Logo } from '../components/common/Logo';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { handleImageError } from '../utils/format';
 
 export const AboutUsPage: React.FC = () => {
+  useDocumentTitle('About Us', 'Learn about CosmeticsOnline.pk — our sourcing principles, climate-controlled storage, and beauty concierge in Pakistan.');
   return (
     <div className="w-full bg-[#F9F7F4] min-h-screen pb-20">
       {/* Breadcrumb */}
@@ -49,7 +52,8 @@ export const AboutUsPage: React.FC = () => {
           <div className="rounded-3xl overflow-hidden shadow-luxury border border-[#E8D6C9] aspect-[4/3]">
             <img
               src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=800&auto=format&fit=crop"
-              alt="Cosmetics warehouse quality check"
+              alt="Cosmetics quality inspection"
+              onError={handleImageError}
               className="w-full h-full object-cover"
             />
           </div>
